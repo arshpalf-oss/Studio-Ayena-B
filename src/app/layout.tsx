@@ -1,33 +1,90 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { Metadata, Viewport } from "next";
+import "@fontsource/cormorant-garamond/300.css";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/300-italic.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/jost/300.css";
+import "@fontsource/jost/400.css";
+import "@fontsource/jost/500.css";
 import "./globals.css";
-import { CartProvider } from "@/lib/cart-context";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
-import ToastProvider from "@/components/Toast";
+import { CartProvider } from "@/lib/cart";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://studioayena.com";
 
 export const metadata: Metadata = {
-  title: "Studio Ayena — Mirrors for Mansions, Castles & Modern Palaces",
-  description: "Decorative, Luxury, Old Fashioned, Aesthetic Mirrors crafted for the lavish home. Bespoke customization & heirloom quality since 1978.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Studio Ayena — Mirrors, antique and bespoke",
+    template: "%s · Studio Ayena",
+  },
+  description:
+    "A house of decorative, antique and commissioned mirrors. Period pieces with provenance, sculptural contemporary forms, and bespoke commissions carved and gilded by hand in London and Paris.",
+  keywords: [
+    "antique mirrors",
+    "luxury mirrors",
+    "bespoke mirror",
+    "gilded mirror",
+    "Venetian mirror",
+    "floor mirror",
+    "Studio Ayena",
+  ],
+  authors: [{ name: "Studio Ayena" }],
+  openGraph: {
+    type: "website",
+    title: "Studio Ayena — Mirrors, antique and bespoke",
+    description:
+      "Period pieces with provenance, sculptural contemporary forms, and bespoke commissions carved and gilded by hand.",
+    url: siteUrl,
+    siteName: "Studio Ayena",
+    images: [
+      {
+        url: "/images/hero.jpg",
+        width: 1536,
+        height: 1024,
+        alt: "A monumental gilded mirror in a candlelit stone hallway",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Studio Ayena — Mirrors, antique and bespoke",
+    description:
+      "Period pieces with provenance, sculptural contemporary forms, and bespoke commissions.",
+    images: ["/images/hero.jpg"],
+  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export const viewport: Viewport = {
+  themeColor: "#f7f3ec",
+  colorScheme: "light",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-      </head>
-      <body className="bg-[#fdfbf7] text-[#0f0e0c] antialiased selection:bg-[#c9a96e]/30">
+    <html lang="en-GB">
+      <body className="antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-ink focus:px-5 focus:py-3 focus:text-[10px] focus:tracking-[0.2em] focus:text-ivory focus:uppercase"
+        >
+          Skip to content
+        </a>
         <CartProvider>
-          <ToastProvider>
-            <Header />
-            <CartDrawer />
-            <main>{children}</main>
-            <Footer />
-          </ToastProvider>
+          <Header />
+          <main id="main" className="min-h-screen">
+            {children}
+          </main>
+          <Footer />
+          <CartDrawer />
         </CartProvider>
       </body>
     </html>

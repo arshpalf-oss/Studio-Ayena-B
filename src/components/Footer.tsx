@@ -1,58 +1,221 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import Logo from "./Logo";
+import { ArrowRight, Check, Instagram, Mail, Phone, Pin, Pinterest } from "./Icons";
+import { collections } from "@/data/collections";
+
+const shopLinks = [
+  { href: "/shop", label: "All mirrors" },
+  { href: "/shop?category=Antique", label: "Antique & period" },
+  { href: "/shop?category=Modern", label: "Modern & minimal" },
+  { href: "/shop?category=Decorative", label: "Decorative" },
+  { href: "/shop?category=Grand", label: "Grand scale" },
+  { href: "/shop?category=Heritage", label: "Heritage" },
+];
+
+const houseLinks = [
+  { href: "/about", label: "Our house" },
+  { href: "/atelier", label: "Bespoke atelier" },
+  { href: "/journal", label: "The Journal" },
+  { href: "/care", label: "Care & installation" },
+  { href: "/shipping", label: "Delivery & returns" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState<"idle" | "done" | "error">("idle");
+
+  const subscribe = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setState("error");
+      return;
+    }
+    setState("done");
+    setEmail("");
+  };
+
   return (
-    <footer className="bg-[#0f0e0c] text-[#fdfbf7]">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div className="py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10">
+    <footer className="relative overflow-hidden bg-ink text-ivory">
+      <div className="pointer-events-none absolute inset-0 opacity-[0.07]">
+        <div className="absolute -left-40 top-0 size-[520px] rounded-full bg-gold blur-[130px]" />
+        <div className="absolute -right-20 bottom-0 size-[420px] rounded-full bg-clay blur-[130px]" />
+      </div>
+
+      <div className="shell relative pb-10 pt-16 md:pt-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.15fr_0.85fr_0.85fr_1.1fr]">
           <div>
-            <div className="text-[11px] tracking-[0.32em] text-[#c9a96e]">MAISON FONDÉE 1978</div>
-            <div className="mt-2 text-[34px] leading-none" style={{ fontFamily: "'Cormorant Garamond', serif" }}>STUDIO <span className="italic font-light">AYENA</span></div>
-            <p className="mt-4 text-sm leading-6 text-white/60 max-w-sm">
-              Mirrors conceived as heirlooms. Each piece hand-finished in our Paris atelier for palaces, penthouses and private islands. Antique soul, modern clarity.
+            <Logo tone="ivory" />
+            <p className="mt-6 max-w-[300px] text-[13px] leading-6 text-ivory/55">
+              A house of decorative, antique and commissioned mirrors. Carved,
+              gilded and hung by hand since 1978.
             </p>
-            <div className="mt-6 flex gap-3">
-              <span className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-xs">IG</span>
-              <span className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-xs">PT</span>
-              <span className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-xs">IN</span>
+
+            <div className="mt-7 space-y-2.5 text-[12px] text-ivory/60">
+              <a
+                href="tel:+442079460018"
+                className="flex items-center gap-2.5 transition-colors hover:text-gilt"
+              >
+                <Phone className="size-3.5" /> +44 20 7946 0018
+              </a>
+              <a
+                href="mailto:concierge@studioayena.com"
+                className="flex items-center gap-2.5 transition-colors hover:text-gilt"
+              >
+                <Mail className="size-3.5" /> concierge@studioayena.com
+              </a>
+              <p className="flex items-start gap-2.5">
+                <Pin className="mt-0.5 size-3.5 shrink-0" />
+                14 Bruton Place, Mayfair
+                <br />
+                London W1J 6NE
+              </p>
+            </div>
+
+            <div className="mt-7 flex items-center gap-2">
+              {[
+                { Icon: Instagram, label: "Instagram", href: "https://instagram.com" },
+                { Icon: Pinterest, label: "Pinterest", href: "https://pinterest.com" },
+              ].map(({ Icon, label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={label}
+                  className="grid size-10 place-items-center rounded-full border border-ivory/15 text-ivory/65 transition-all duration-500 hover:border-gilt/60 hover:text-gilt"
+                >
+                  <Icon className="size-4" />
+                </a>
+              ))}
             </div>
           </div>
 
           <div>
-            <h4 className="text-[11px] tracking-[0.2em] uppercase text-white/50">Collections</h4>
-            <ul className="mt-5 space-y-3 text-sm text-white/80">
-              <li><Link href="/shop?collection=Versailles" className="hover:text-[#c9a96e]">Versailles Heritage</Link></li>
-              <li><Link href="/shop?collection=Noir" className="hover:text-[#c9a96e]">Noir Atelier</Link></li>
-              <li><Link href="/shop?collection=Celestial" className="hover:text-[#c9a96e]">Celestial Aesthetic</Link></li>
-              <li><Link href="/shop?category=Grand" className="hover:text-[#c9a96e]">Grandeur — Floor Mirrors</Link></li>
+            <p className="eyebrow text-ivory/35">The collection</p>
+            <ul className="mt-5 space-y-2.5">
+              {shopLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="link-u text-[12px] text-ivory/65 transition-colors hover:text-ivory"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-[11px] tracking-[0.2em] uppercase text-white/50">Atelier & Service</h4>
-            <ul className="mt-5 space-y-3 text-sm text-white/80">
-              <li><Link href="/atelier" className="hover:text-[#c9a96e]">Bespoke Commission</Link></li>
-              <li><a className="hover:text-[#c9a96e]">Sourcing Antique Glass</a></li>
-              <li><a className="hover:text-[#c9a96e]">White-Glove Installation</a></li>
-              <li><a className="hover:text-[#c9a96e]">Care & Restoration</a></li>
+            <p className="eyebrow text-ivory/35">The house</p>
+            <ul className="mt-5 space-y-2.5">
+              {houseLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="link-u text-[12px] text-ivory/65 transition-colors hover:text-ivory"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="eyebrow mt-8 text-ivory/35">Houses</p>
+            <ul className="mt-5 space-y-2.5">
+              {collections.slice(0, 3).map((collection) => (
+                <li key={collection.id}>
+                  <Link
+                    href={`/collections/${collection.id}`}
+                    className="link-u text-[12px] text-ivory/65 transition-colors hover:text-ivory"
+                  >
+                    {collection.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-[11px] tracking-[0.2em] uppercase text-white/50">Newsletter</h4>
-            <p className="mt-5 text-sm text-white/60 leading-6">Private previews of new mirrors and atelier stories.</p>
-            <div className="mt-4 flex border-b border-white/20">
-              <input placeholder="Your email" className="flex-1 bg-transparent py-3 text-sm placeholder:text-white/40 focus:outline-none" />
-              <button className="text-[11px] tracking-[0.2em] uppercase text-[#c9a96e]">Join</button>
-            </div>
-            <p className="mt-3 text-[11px] text-white/40">By joining, you agree to our lavish correspondence.</p>
+            <p className="eyebrow text-ivory/35">The Ayena letter</p>
+            <p className="mt-4 max-w-[320px] font-display text-[25px] leading-[1.15] text-ivory/90">
+              Newly authenticated pieces,
+              <span className="text-gilt italic"> before they are listed.</span>
+            </p>
+            <form onSubmit={subscribe} className="mt-6" noValidate>
+              <div className="flex items-center gap-3 border-b border-ivory/25 pb-2 transition-colors focus-within:border-gilt">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    setState("idle");
+                  }}
+                  placeholder="Your email address"
+                  aria-label="Email address"
+                  className="w-full bg-transparent text-[13px] text-ivory outline-none placeholder:text-ivory/35"
+                />
+                <button
+                  type="submit"
+                  aria-label="Subscribe"
+                  className="grid size-8 shrink-0 place-items-center rounded-full border border-ivory/25 text-ivory/70 transition-all duration-500 hover:border-gilt hover:text-gilt"
+                >
+                  {state === "done" ? (
+                    <Check className="size-3.5" />
+                  ) : (
+                    <ArrowRight className="size-3.5" />
+                  )}
+                </button>
+              </div>
+              <p className="mt-2 h-4 text-[10px] tracking-[0.08em]" aria-live="polite">
+                {state === "done" && (
+                  <span className="text-gilt">
+                    Welcome — check your inbox for the private list.
+                  </span>
+                )}
+                {state === "error" && (
+                  <span className="text-blush">Please enter a valid email address.</span>
+                )}
+              </p>
+            </form>
+            <p className="mt-3 text-[10px] leading-5 tracking-[0.04em] text-ivory/30">
+              By subscribing you agree to our privacy policy. Unsubscribe in one
+              click, always.
+            </p>
           </div>
         </div>
 
-        <div className="border-t border-white/10 py-6 flex flex-col lg:flex-row justify-between gap-4 text-xs text-white/40 tracking-wide">
-          <span>© {new Date().getFullYear()} Studio Ayena SAS. All mirrors made to order — 8 week lead.</span>
-          <span className="flex gap-6"><span>Privacy</span><span>Terms</span><span>Imprint</span></span>
+        <div className="mt-14 flex flex-col gap-6 border-t border-ivory/10 pt-7 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[9px] tracking-[0.16em] text-ivory/35 uppercase">
+            <span>© {new Date().getFullYear()} Studio Ayena</span>
+            <span className="hidden h-3 w-px bg-ivory/15 sm:block" />
+            <span>Est. 1978 · London · Paris</span>
+            <span className="hidden h-3 w-px bg-ivory/15 sm:block" />
+            <span>Company No. 08914772</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[9px] tracking-[0.16em] text-ivory/35 uppercase">
+            <Link href="/policies/terms" className="transition-colors hover:text-ivory/70">
+              Terms
+            </Link>
+            <Link href="/policies/privacy" className="transition-colors hover:text-ivory/70">
+              Privacy
+            </Link>
+            <span className="flex items-center gap-1.5 border border-ivory/15 px-2.5 py-1">
+              <span className="size-1 rounded-full bg-sage" />
+              Atelier is open
+            </span>
+          </div>
         </div>
+
+        <p
+          aria-hidden
+          className="mt-10 select-none text-center font-brand text-[clamp(3.2rem,15vw,13rem)] leading-[0.8] tracking-[0.02em] text-ivory/[0.055]"
+        >
+          Studio Ayena
+        </p>
       </div>
     </footer>
   );

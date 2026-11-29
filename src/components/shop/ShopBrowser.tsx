@@ -179,6 +179,13 @@ export default function ShopBrowser({
     }
   }, [filters]);
 
+  useEffect(() => {
+    document.documentElement.style.overflow = drawerOpen ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [drawerOpen]);
+
   const results = useMemo(() => {
     const filtered = products.filter((product) => matchesFilters(product, filters));
     const sorted = [...filtered];
@@ -200,23 +207,6 @@ export default function ShopBrowser({
     }
     return sorted;
   }, [filters, sort]);
-
-  // Keep the address bar shareable without a navigation.
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (filters.categories.length === 1) params.set("category", filters.categories[0]);
-    if (filters.collection) params.set("house", filters.collection);
-    if (sort !== "featured") params.set("sort", sort);
-    const query = params.toString();
-    window.history.replaceState(null, "", query ? `/shop?${query}` : "/shop");
-  }, [filters, sort]);
-
-  useEffect(() => {
-    document.documentElement.style.overflow = drawerOpen ? "hidden" : "";
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
-  }, [drawerOpen]);
 
   const count = activeCount(filters);
 

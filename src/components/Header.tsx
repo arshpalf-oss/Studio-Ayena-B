@@ -12,11 +12,11 @@ import { cn } from "@/lib/utils";
 import SearchOverlay from "./SearchOverlay";
 
 const primaryLinks = [
-  { href: "/shop", label: "The Collection" },
-  { href: "/shop?category=Antique", label: "Antique" },
-  { href: "/atelier", label: "Bespoke Atelier" },
-  { href: "/journal", label: "Journal" },
-  { href: "/about", label: "Our House" },
+  { href: "/shop", label: "Collection" },
+  // The broad shelves open up once there is room; below xl the full index
+  // lives in the Maison drawer, which is why the bar never has to wrap.
+  { href: "/shop?category=Antique", label: "Antique", wideOnly: true },
+  { href: "/atelier", label: "Atelier" },
 ];
 
 const announcement = [
@@ -129,17 +129,21 @@ export default function Header() {
 
         <div
           className={cn(
-            "shell grid grid-cols-[auto_1fr_auto] items-center transition-[height] duration-500 lg:grid-cols-[1fr_auto_1fr]",
-            scrolled ? "h-16" : "h-[76px]",
+            "shell grid grid-cols-[auto_1fr_auto] items-center gap-3 whitespace-nowrap transition-[height] duration-500 lg:grid-cols-[1fr_auto_1fr]",
+            scrolled ? "h-[68px]" : "h-[76px]",
           )}
         >
-          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-            {primaryLinks.slice(0, 3).map((link) => (
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-4 whitespace-nowrap xl:gap-7 lg:flex"
+          >
+            {primaryLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "group relative py-2 text-[12.5px] font-medium tracking-[0.16em] uppercase transition-colors duration-300",
+                  "group relative py-2 text-[12px] font-medium tracking-[0.12em] whitespace-nowrap uppercase transition-colors duration-300 xl:text-[12.5px] xl:tracking-[0.16em]",
+                  link.wideOnly && "hidden xl:inline-block",
                   pathname === link.href.split("?")[0]
                     ? "text-ink"
                     : "text-ink/80 hover:text-ink",
@@ -157,7 +161,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="group flex items-center gap-2 py-2 text-[12.5px] font-medium tracking-[0.16em] text-ink/80 uppercase transition-colors hover:text-ink"
+              className="group flex items-center gap-2 py-2 text-[12px] font-medium tracking-[0.12em] whitespace-nowrap text-ink/80 uppercase transition-colors hover:text-ink xl:text-[12.5px] xl:tracking-[0.16em]"
               aria-haspopup="dialog"
             >
               Maison
@@ -179,7 +183,7 @@ export default function Header() {
 
           <Logo className="justify-self-center" />
 
-          <div className="flex items-center justify-end gap-1 sm:gap-2">
+          <div className="flex items-center justify-end gap-1 whitespace-nowrap sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -190,7 +194,7 @@ export default function Header() {
             </button>
             <Link
               href="/atelier"
-              className="mr-1 hidden border-b border-ink/40 pb-0.5 text-[11.5px] font-medium tracking-[0.16em] text-ink uppercase transition-colors hover:border-gold hover:text-gold md:block"
+              className="mr-1 hidden border-b border-ink/40 pb-0.5 text-[11.5px] font-medium tracking-[0.14em] whitespace-nowrap text-ink uppercase transition-colors hover:border-gold hover:text-gold xl:block"
             >
               Commission
             </Link>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import Reveal from "../Reveal";
 import { ArrowRight, Hammer } from "../Icons";
-import { basePrice, engravingPrice, frames, glasses, silhouettes, sizeOptions } from "@/data/atelier";
+import { basePrice, engravingPrice, frames, glasses, silhouettes, sizeOptions, templates } from "@/data/atelier";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -171,6 +171,35 @@ export default function AtelierTeaser() {
               Open the atelier
               <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" />
             </Link>
+          </Reveal>
+
+          <Reveal delay={240} className="mt-7 border-t border-ivory/15 pt-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="eyebrow text-ivory/70">Or start from a pre-built mirror</p>
+              <Link
+                href="/atelier#templates"
+                className="text-[10.5px] tracking-[0.16em] text-gilt uppercase underline underline-offset-4"
+              >
+                All six
+              </Link>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {templates.map((entry) => (
+                <Link
+                  key={entry.id}
+                  href={`/atelier?template=${entry.id}#configurator`}
+                  className="group flex items-center gap-2 rounded-full border border-ivory/20 py-1 pl-1 pr-3 transition-colors hover:border-gilt/70 hover:bg-gilt/10"
+                >
+                  <span
+                    className="size-5 rounded-full ring-1 ring-ivory/25"
+                    style={{ background: entry.swatch }}
+                  />
+                  <span className="text-[10.5px] tracking-[0.06em] text-ivory/85 group-hover:text-ivory">
+                    {entry.name}
+                  </span>
+                </Link>
+              ))}
+            </div>
           </Reveal>
         </div>
 

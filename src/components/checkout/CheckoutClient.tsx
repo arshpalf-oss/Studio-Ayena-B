@@ -88,9 +88,17 @@ export default function CheckoutClient() {
   }, [form.shipping, subtotal]);
 
   const installCost = form.install ? INSTALL_PRICE : 0;
-  const taxes = useMemo(() => Math.round(subtotal * 0.2), [subtotal]);
   const deliveryIncluded = subtotal >= 2500;
-  const total = subtotal + shippingCost + installCost + taxes;
+  // Prices are VAT-inclusive, so the tax line is a breakdown, not an addition.
+  const taxes = useMemo(() => Math.round(subtotal - subtotal / 1.2), [subtotal]);
+  const total = subtotal + shippingCost + installCost;
+
+  // Snapshot the order before the cart is emptied, for the confirmation screen.
+  const [placed, setPlaced] = useState<{
+    id: string;
+    total: number;
+    pieces: number;
+  } | null>(null);
 
   const update = <K extends keyof Form>(key: K, value: Form[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -130,6 +138,7 @@ export default function CheckoutClient() {
         .getFullYear()
         .toString()
         .slice(2)}`;
+      setPlaced({ id, total, pieces: lines.reduce((sum, line) => sum + line.quantity, 0) });
       setOrderId(id);
       clearCart();
       setStep(2);
@@ -193,10 +202,10 @@ export default function CheckoutClient() {
 
           <div className="mt-10 grid gap-px overflow-hidden border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Order", orderId ?? "AYN-PENDING"],
+              ["Order", placed?.id ?? orderId ?? "AYN-PENDING"],
               ["Delivered to", `${form.city || "—"}, ${form.country}`],
-              ["Method", form.shipping === "studio" ? "Studio collection" : form.shipping === "standard" ? "Insured courier" : "White-glove"],
-              ["Total paid", formatPrice(total)],
+              ["Pieces", String(placed?.pieces ?? 1)],
+              ["Total paid", formatPrice(placed?.total ?? 0)],
             ].map(([label, value]) => (
               <div key={label} className="bg-ivory px-4 py-4">
                 <p className="text-[8px] tracking-[0.18em] text-ink/40 uppercase">{label}</p>
@@ -668,7 +677,7 @@ export default function CheckoutClient() {
                   {form.install && (
                     <Row label="Installation" value={formatPrice(installCost)} />
                   )}
-                  <Row label="VAT (20%)" value={formatPrice(taxes)} />
+                  <Row label="VAT included (20%)" value={formatPrice(taxes)} />
                   <div className="flex items-baseline justify-between border-t border-ink/10 pt-2.5">
                     <span className="font-display text-[17px]">Total</span>
                     <span className="text-[15px] tabular-nums">{formatPrice(total)}</span>

@@ -70,6 +70,8 @@ export default function Header() {
   }, [menuOpen]);
 
   const cartLabel = hydrated ? (count > 99 ? "99+" : String(count)) : "0";
+  // Over the full-bleed home hero the bar is transparent, so it must go ivory.
+  const darkTone = pathname === "/" && !scrolled && !menuOpen;
 
   return (
     <>
@@ -79,13 +81,13 @@ export default function Header() {
           hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
           scrolled || menuOpen
             ? "border-b border-ink/10 bg-ivory/92 backdrop-blur-xl"
-            : "border-b border-transparent bg-ivory/0",
+            : "border-b border-transparent bg-gradient-to-b from-ink/55 via-ink/20 to-transparent",
         )}
       >
         <div
           className={cn(
             "overflow-hidden border-b border-ink/8 bg-ink text-ivory transition-[max-height,opacity] duration-700",
-            scrolled ? "max-h-0 opacity-0" : "max-h-9 opacity-100",
+            scrolled || darkTone ? "max-h-0 opacity-0" : "max-h-9 opacity-100",
           )}
         >
           <div className="shell flex h-9 items-center justify-center gap-3 overflow-hidden">
@@ -121,8 +123,12 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "link-u text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 hover:text-gold",
-                  pathname === link.href.split("?")[0] ? "text-ink" : "text-ink/70",
+                  "link-u text-[10px] tracking-[0.2em] uppercase transition-colors duration-300",
+                  darkTone
+                    ? "text-ivory/80 hover:text-gilt"
+                    : pathname === link.href.split("?")[0]
+                      ? "text-ink hover:text-gold"
+                      : "text-ink/70 hover:text-gold",
                 )}
               >
                 {link.label}
@@ -131,7 +137,10 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="group flex items-center gap-2 text-[10px] tracking-[0.2em] text-ink/70 uppercase transition-colors hover:text-gold"
+              className={cn(
+                "group flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase transition-colors",
+                darkTone ? "text-ivory/80 hover:text-gilt" : "text-ink/70 hover:text-gold",
+              )}
               aria-haspopup="dialog"
             >
               Maison
@@ -145,33 +154,45 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="flex size-10 items-center justify-center lg:hidden"
+            className={cn(
+              "flex size-10 items-center justify-center lg:hidden",
+              darkTone ? "text-ivory" : "text-ink",
+            )}
             aria-label="Open menu"
           >
             <Menu className="size-5" />
           </button>
 
-          <Logo className="justify-self-center" />
+          <Logo className="justify-self-center" tone={darkTone ? "ivory" : "ink"} />
 
           <div className="flex items-center justify-end gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="group flex size-10 items-center justify-center text-ink/80 transition-colors hover:text-gold"
+              className={cn(
+                "group flex size-10 items-center justify-center transition-colors",
+                darkTone ? "text-ivory/85 hover:text-gilt" : "text-ink/80 hover:text-gold",
+              )}
               aria-label="Search the collection"
             >
               <Search className="size-[18px] transition-transform duration-500 group-hover:scale-110" />
             </button>
             <Link
               href="/atelier"
-              className="link-u mr-2 hidden text-[10px] tracking-[0.2em] text-ink/70 uppercase transition-colors hover:text-gold md:block"
+              className={cn(
+                "link-u mr-2 hidden text-[10px] tracking-[0.2em] uppercase transition-colors md:block",
+                darkTone ? "text-ivory/80 hover:text-gilt" : "text-ink/70 hover:text-gold",
+              )}
             >
               Commission
             </Link>
             <button
               type="button"
               onClick={openCart}
-              className="group relative flex h-10 items-center gap-2 pl-2 pr-1 text-ink/80 transition-colors hover:text-gold"
+              className={cn(
+                "group relative flex h-10 items-center gap-2 pl-2 pr-1 transition-colors",
+                darkTone ? "text-ivory/85 hover:text-gilt" : "text-ink/80 hover:text-gold",
+              )}
               aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
             >
               <Bag className="size-[19px] transition-transform duration-500 group-hover:-translate-y-0.5" />
@@ -179,7 +200,12 @@ export default function Header() {
                 {cartLabel}
               </span>
               {hydrated && count > 0 && (
-                <span className="absolute right-0 top-2 size-1.5 rounded-full bg-gold" />
+                <span
+                  className={cn(
+                    "absolute right-0 top-2 size-1.5 rounded-full",
+                    darkTone ? "bg-gilt" : "bg-gold",
+                  )}
+                />
               )}
             </button>
           </div>

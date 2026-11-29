@@ -16,7 +16,9 @@ export default function GiftPage() {
   const [note, setNote] = useState("");
   const [done, setDone] = useState(false);
 
-  const value = custom ? Math.max(100, Math.min(25000, Number(custom) || 0)) : amount;
+  const value = custom
+    ? Math.min(25000, Math.max(100, Number(custom) || 0))
+    : amount;
 
   return (
     <div className="pt-[112px] md:pt-[124px]">

@@ -55,6 +55,15 @@ export default function Header() {
   }, [menuOpen]);
 
   useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  useEffect(() => {
     if (menuOpen) return;
     const id = setInterval(() => setNotice((n) => (n + 1) % announcement.length), 5200);
     return () => clearInterval(id);

@@ -105,6 +105,7 @@ export default function AtelierTeaser() {
               <div>
                 <p className="eyebrow text-ivory/35">Glass</p>
                 <select
+                  aria-label="Glass finish"
                   value={glass.id}
                   onChange={(event) =>
                     setGlass(glasses.find((g) => g.id === event.target.value) ?? glasses[0])
@@ -121,6 +122,7 @@ export default function AtelierTeaser() {
               <div>
                 <p className="eyebrow text-ivory/35">Scale</p>
                 <select
+                  aria-label="Scale"
                   value={size.id}
                   onChange={(event) =>
                     setSize(sizeOptions.find((s) => s.id === event.target.value) ?? sizeOptions[1])

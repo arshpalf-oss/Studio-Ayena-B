@@ -22,7 +22,7 @@ export default function Hero() {
           return;
         }
         if (imageRef.current) {
-          imageRef.current.style.transform = `translate3d(0, ${y * 0.16}px, 0) scale(1.04)`;
+          imageRef.current.style.transform = `translate3d(0, ${y * 0.14}px, 0) scale(1.14)`;
         }
         if (contentRef.current) {
           contentRef.current.style.transform = `translate3d(0, ${y * -0.06}px, 0)`;

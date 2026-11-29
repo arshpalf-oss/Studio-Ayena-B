@@ -112,7 +112,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </nav>
 
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 xl:gap-24">
-            <div className="lg:sticky lg:top-24 lg:self-start">
+            <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
               <ProductGallery
                 images={product.images}
                 name={product.name}
@@ -120,8 +120,10 @@ export default async function ProductPage({ params }: { params: Params }) {
               />
             </div>
 
-            <div className="pb-10 lg:pb-16">
-              <ProductPurchase product={product} />
+            <div className="min-w-0 pb-10 lg:pb-16">
+              <Reveal>
+                <ProductPurchase product={product} />
+              </Reveal>
 
               <div className="mt-10 space-y-4 border-t border-ink/10 pt-6">
                 {[

@@ -69,7 +69,7 @@ export default function Testimonials() {
           </p>
         </Reveal>
 
-        <div className="relative mx-auto mt-12 min-h-[290px] max-w-[920px] md:min-h-[250px]">
+        <div className="relative mx-auto mt-12 min-h-[430px] max-w-[920px] sm:min-h-[360px] md:min-h-[290px]">
           {voices.map((voice, index) => (
             <figure
               key={voice.author}

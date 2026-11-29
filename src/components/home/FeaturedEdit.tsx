@@ -25,9 +25,9 @@ export default function FeaturedEdit() {
       <div className="shell">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-gold">The autumn edit</p>
+            <p className="eyebrow text-gold">The autumn edit · six pieces</p>
             <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.2rem)] leading-[1.05]">
-              Eight pieces we would keep
+              The pieces we would keep
               <span className="italic"> for ourselves.</span>
             </h2>
           </div>

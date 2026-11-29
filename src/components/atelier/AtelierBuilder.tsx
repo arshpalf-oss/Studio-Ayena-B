@@ -334,7 +334,7 @@ export default function AtelierBuilder({ initialTemplateId }: { initialTemplateI
 
       {/* ================= Controls ================= */}
       <div>
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-2">
+        <div className="no-scrollbar -mx-1 flex snap-x gap-1.5 overflow-x-auto px-1 pb-2">
           {STEPS.map((step, index) => {
             const done = index < stepIndex;
             const active = index === stepIndex;
@@ -344,7 +344,7 @@ export default function AtelierBuilder({ initialTemplateId }: { initialTemplateI
                 type="button"
                 onClick={() => setStepId(step.id)}
                 className={cn(
-                  "flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 transition-all duration-400",
+                  "flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 transition-all duration-400",
                   active
                     ? "border-ink bg-ink text-ivory"
                     : done
@@ -375,7 +375,7 @@ export default function AtelierBuilder({ initialTemplateId }: { initialTemplateI
           />
         </div>
 
-        <div key={stepId} className="animate-[stepIn_0.45s_cubic-bezier(0.22,1,0.36,1)] pt-6">
+        <div key={stepId} className="min-h-[560px] animate-[stepIn_0.45s_cubic-bezier(0.22,1,0.36,1)] pt-6">
           {stepId === "start" && (
             <Panel
               eyebrow="01 — Where to begin"

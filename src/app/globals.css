@@ -555,6 +555,27 @@
     text-shadow: 0 2px 24px rgba(15, 13, 10, 0.45);
   }
 
+  /* Cream headline type for dark photography. Keeps the ink/ivory pairing but
+     inverts it over imagery so display serif never disappears into a frame. */
+  .on-image-title {
+    color: var(--color-ivory);
+    text-shadow:
+      0 1px 2px rgba(15, 13, 10, 0.6),
+      0 18px 60px rgba(15, 13, 10, 0.55);
+  }
+
+  .on-image-body {
+    color: color-mix(in srgb, var(--color-ivory) 96%, transparent);
+    text-shadow: 0 1px 12px rgba(15, 13, 10, 0.55);
+  }
+
+  /* The base layer paints every h1/h2 ink; over photography that turned the
+     hero serif near-invisible. These utilities re-assert cream at utility
+     precedence so they always win. */
+  .on-image-title[class] {
+    color: var(--color-ivory);
+  }
+
   .gold-rule {
     background: linear-gradient(
       90deg,

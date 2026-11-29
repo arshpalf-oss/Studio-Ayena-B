@@ -40,7 +40,7 @@ export function Spotlight() {
           <div className="max-w-[480px]">
             <Reveal>
               <p className="eyebrow text-gilt">In the spotlight</p>
-              <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.03] text-balance">
+              <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.03] text-balance text-ivory">
                 The sunburst, reimagined
                 <span className="italic text-gilt"> for a candlelit room.</span>
               </h2>

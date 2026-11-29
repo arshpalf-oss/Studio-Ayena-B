@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import AtelierBuilder from "@/components/atelier/AtelierBuilder";
+import TemplateGallery from "@/components/atelier/TemplateGallery";
 import Reveal from "@/components/Reveal";
 import { ArrowRight, Hammer, Ruler, Shield, Sparkle } from "@/components/Icons";
 import { atelierSteps } from "@/data/atelier";
@@ -39,11 +40,24 @@ export default function AtelierPage() {
               <br />
               <span className="italic">from nothing at all.</span>
             </h1>
-            <p className="mt-6 max-w-[520px] text-[13.5px] leading-[1.95] text-ink/65">
-              A silhouette, a dimension, a metal, a glass, a line of engraving.
-              Work through the six decisions below for an indicative price — then
-              a curator calls to draw it properly.
+            <p className="mt-6 max-w-[540px] text-[14px] leading-[1.95] text-ink/75">
+              Begin with one of six pre-built mirrors, or with nothing at all.
+              Then set the silhouette, the exact height and width, the frame,
+              the carved border, the glass, the storage, the lighting and the
+              line of engraving — and watch the model change as you choose.
             </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#templates" className="btn group">
+                Browse pre-built mirrors
+                <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" />
+              </a>
+              <a
+                href="#configurator"
+                className="text-[11.5px] font-medium tracking-[0.16em] uppercase underline underline-offset-4 hover:text-gold"
+              >
+                Design from scratch
+              </a>
+            </div>
           </Reveal>
 
           <Reveal variant="image" delay={100}>
@@ -77,7 +91,24 @@ export default function AtelierPage() {
         </div>
       </section>
 
-      <section className="shell py-12 md:py-16">
+      <section id="templates" className="shell scroll-mt-28 pb-4 pt-12 md:pt-16">
+        <TemplateGallery />
+      </section>
+
+      <section id="configurator" className="shell scroll-mt-24 py-12 md:py-16">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-t border-ink/12 pt-8">
+          <div>
+            <p className="eyebrow text-gold">03 — The configurator</p>
+            <h2 className="mt-2 font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.05]">
+              One mirror, every variable.
+            </h2>
+          </div>
+          <p className="max-w-[420px] text-[12.5px] leading-[1.85] text-ink/70">
+            The model on the left is drawn to your exact proportions. Storage,
+            lighting, borders and add-ons appear on it the moment you select
+            them — nothing is a stock photograph.
+          </p>
+        </div>
         <AtelierBuilder />
       </section>
 

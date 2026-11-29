@@ -15,7 +15,7 @@ export default function Logo({
       href="/"
       aria-label="Studio Ayena — home"
       className={cn(
-        "group inline-flex items-center gap-3",
+        "group inline-flex shrink-0 items-center gap-2.5",
         tone === "ivory" ? "text-ivory" : "text-ink",
         className,
       )}
@@ -23,7 +23,7 @@ export default function Logo({
       <span
         aria-hidden
         className={cn(
-          "relative grid size-9 place-items-center overflow-hidden rounded-full border transition-colors duration-700",
+          "relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border transition-colors duration-700 xl:size-9",
           tone === "ivory" ? "border-ivory/35" : "border-ink/25",
         )}
       >
@@ -42,13 +42,13 @@ export default function Logo({
         </span>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-brand text-[20px] leading-none tracking-[0.16em] uppercase">
+        <span className="font-brand text-[19px] leading-none tracking-[0.14em] whitespace-nowrap uppercase xl:text-[21px] xl:tracking-[0.16em]">
           Ayena
         </span>
         {!compact && (
           <span
             className={cn(
-              "mt-1 text-[8px] tracking-[0.42em] uppercase",
+              "mt-1 whitespace-nowrap text-[8px] tracking-[0.34em] uppercase xl:tracking-[0.4em]",
               tone === "ivory" ? "text-ivory/55" : "text-ink/45",
             )}
           >

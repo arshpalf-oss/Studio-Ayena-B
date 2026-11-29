@@ -270,3 +270,294 @@ export const patinas = [
   { id: "antique", name: "Hand-antiqued", adjust: 1.07, note: "+7%" },
   { id: "distressed", name: "Distressed", adjust: 1.12, note: "+12%" },
 ];
+
+/* ==========================================================================
+   Ornamental borders — the "luxury border" layer on the mirror model.
+   ========================================================================== */
+
+export type BorderId =
+  | "none"
+  | "bead"
+  | "acanthus"
+  | "pearl"
+  | "rosette"
+  | "greek"
+  | "vine"
+  | "crest";
+
+export const borders: {
+  id: BorderId;
+  name: string;
+  description: string;
+  price: number;
+  density: number;
+}[] = [
+  { id: "none", name: "Plain edge", description: "Unadorned, architectural.", price: 0, density: 0 },
+  { id: "bead", name: "Bead & reel", description: "Classical alternating bead and disc.", price: 78000, density: 26 },
+  { id: "pearl", name: "Pearl chain", description: "Continuous row of carved pearls.", price: 112000, density: 34 },
+  { id: "greek", name: "Greek key", description: "Meander band, crisply carved.", price: 145000, density: 14 },
+  { id: "acanthus", name: "Acanthus leaf", description: "Deeply carved leaf scrolling the frame.", price: 235000, density: 18 },
+  { id: "vine", name: "Vine & berry", description: "Climbing vine with hand-rolled berries.", price: 268000, density: 20 },
+  { id: "rosette", name: "Rosettes", description: "Flowerheads at each quadrant and midpoint.", price: 186000, density: 8 },
+  { id: "crest", name: "Full cartouche", description: "Carved crest, apron and corner mounts.", price: 395000, density: 6 },
+];
+
+/* ---------- Add-on elements: storage, lighting, hardware ---------- */
+
+export type AddOnId =
+  | "storage"
+  | "shelf"
+  | "lights"
+  | "sconces"
+  | "led"
+  | "drawer"
+  | "tray"
+  | "clock"
+  | "hooks"
+  | "etched"
+  | "glassShelf";
+
+export const addOns: {
+  id: AddOnId;
+  name: string;
+  description: string;
+  price: number;
+  group: "Storage" | "Lighting" | "Details";
+}[] = [
+  {
+    id: "storage",
+    name: "Cabinet stores",
+    description: "Twin hidden cupboards behind the frame, soft-close.",
+    price: 340000,
+    group: "Storage",
+  },
+  {
+    id: "shelf",
+    name: "Lower display shelf",
+    description: "Marble-topped ledge for perfumes and objects.",
+    price: 165000,
+    group: "Storage",
+  },
+  {
+    id: "drawer",
+    name: "Jewellery drawer",
+    description: "Velvet-lined drawer with a brass pull.",
+    price: 215000,
+    group: "Storage",
+  },
+  {
+    id: "tray",
+    name: "Vanity tray",
+    description: "Shallow solid-brass catch tray at the base.",
+    price: 89000,
+    group: "Storage",
+  },
+  {
+    id: "glassShelf",
+    name: "Glass display shelves",
+    description: "Two floating glass shelves across the plate.",
+    price: 128000,
+    group: "Storage",
+  },
+  {
+    id: "lights",
+    name: "Frame lighting",
+    description: "Warm 2700K strip concealed inside the moulding.",
+    price: 240000,
+    group: "Lighting",
+  },
+  {
+    id: "sconces",
+    name: "Twin sconces",
+    description: "Candle-style brass sconces, dimmable.",
+    price: 320000,
+    group: "Lighting",
+  },
+  {
+    id: "led",
+    name: "Backlit halo",
+    description: "Rim glow behind the frame, app-controlled.",
+    price: 195000,
+    group: "Lighting",
+  },
+  {
+    id: "clock",
+    name: "Clock insert",
+    description: "Swiss movement set into the crest.",
+    price: 142000,
+    group: "Details",
+  },
+  {
+    id: "hooks",
+    name: "Beaded hooks",
+    description: "Three brass hooks on the frame edge.",
+    price: 56000,
+    group: "Details",
+  },
+  {
+    id: "etched",
+    name: "Etched monogram",
+    description: "Laurel-wrapped monogram at the crown.",
+    price: 96000,
+    group: "Details",
+  },
+];
+
+/* ---------- Pre-built mirrors (start from a template) ---------- */
+
+export type AtelierTemplate = {
+  id: string;
+  name: string;
+  tagline: string;
+  story: string;
+  swatch: string;
+  pricePattern: string;
+  config: {
+    silhouetteId: string;
+    sizeId: string;
+    frameId: string;
+    glassId: string;
+    bevelId: string;
+    mountId: string;
+    illuminationId: string;
+    patinaId: string;
+    plaqueId: string;
+    borderId: BorderId;
+    addOns: AddOnId[];
+  };
+};
+
+export const templates: AtelierTemplate[] = [
+  {
+    id: "vault-wardrobe",
+    name: "The Wardrobe Mirror",
+    tagline: "A cabinet behind the glass",
+    story:
+      "Our dressing-room bestseller: a full-height plate over concealed soft-close cupboards, with a marble ledge and warm frame lighting. Twelve weeks.",
+    swatch: "linear-gradient(150deg,#b99653,#6f573b)",
+    pricePattern: "Most requested",
+    config: {
+      silhouetteId: "rectangle",
+      sizeId: "grand",
+      frameId: "champagne",
+      glassId: "clear",
+      bevelId: "bevel",
+      mountId: "cleat",
+      illuminationId: "halo",
+      patinaId: "matte",
+      plaqueId: "brass",
+      borderId: "bead",
+      addOns: ["storage", "shelf", "lights"],
+    },
+  },
+  {
+    id: "gilded-salon",
+    name: "Gilded Salon",
+    tagline: "Carved gold, hand-toned",
+    story:
+      "A water-gilt Salon rectangle with an acanthus border and a full cartouche — the piece we hang above a dining-room console.",
+    swatch: "linear-gradient(150deg,#b99653,#8c6f39)",
+    pricePattern: "Signature",
+    config: {
+      silhouetteId: "crest",
+      sizeId: "grand",
+      frameId: "gold",
+      glassId: "antique",
+      bevelId: "stepped",
+      mountId: "cleat",
+      illuminationId: "none",
+      patinaId: "antique",
+      plaqueId: "brass",
+      borderId: "crest",
+      addOns: [],
+    },
+  },
+  {
+    id: "boudoir-arch",
+    name: "Boudoir Arch",
+    tagline: "Soft arch, jewellery drawer",
+    story:
+      "For a bedroom: arched plate in pearl lacquer, an antiqued glass, a velvet drawer in the skirt and two glass shelves inside.",
+    swatch: "linear-gradient(150deg,#eee6d9,#d3c8b6)",
+    pricePattern: "Bedroom",
+    config: {
+      silhouetteId: "arch",
+      sizeId: "salon",
+      frameId: "pearl",
+      glassId: "antique",
+      bevelId: "bevel",
+      mountId: "easel",
+      illuminationId: "sconces",
+      patinaId: "matte",
+      plaqueId: "silver",
+      borderId: "pearl",
+      addOns: ["drawer", "glassShelf"],
+    },
+  },
+  {
+    id: "noir-hall",
+    name: "Noir Hall",
+    tagline: "Blackened bronze, quiet",
+    story:
+      "A tall blackened-bronze standing mirror with a free-standing plinth, backlit halo and nothing else. For contemporary hallways.",
+    swatch: "linear-gradient(150deg,#302c27,#0b0a09)",
+    pricePattern: "Minimal",
+    config: {
+      silhouetteId: "rectangle",
+      sizeId: "monumental",
+      frameId: "blackened",
+      glassId: "smoked",
+      bevelId: "none",
+      mountId: "floor",
+      illuminationId: "led",
+      patinaId: "matte",
+      plaqueId: "black",
+      borderId: "none",
+      addOns: ["led"],
+    },
+  },
+  {
+    id: "mahal-triptych",
+    name: "Mahal Triptych",
+    tagline: "Three panels, carved vine",
+    story:
+      "Grandscale Indian palace revival: three panels sharing one crest, vine-carved gilding, clock insert and etched laurel monogram.",
+    swatch: "linear-gradient(150deg,#c9a96e,#8f6f3e)",
+    pricePattern: "Grandest",
+    config: {
+      silhouetteId: "triptych",
+      sizeId: "monumental",
+      frameId: "gold",
+      glassId: "etched",
+      bevelId: "stepped",
+      mountId: "cleat",
+      illuminationId: "sconces",
+      patinaId: "distressed",
+      plaqueId: "brass",
+      borderId: "vine",
+      addOns: ["clock", "etched", "lights"],
+    },
+  },
+  {
+    id: "plaster-sun",
+    name: "Plaster Sun",
+    tagline: "Sculptural, sunlit",
+    story:
+      "A lime-plaster rim wrapped round a sunburst plate, pearl-chain carved edge and a single brass tray at the base.",
+    swatch: "linear-gradient(150deg,#e2d5bf,#c3b397)",
+    pricePattern: "Sculptural",
+    config: {
+      silhouetteId: "sunburst",
+      sizeId: "grand",
+      frameId: "plaster",
+      glassId: "clear",
+      bevelId: "none",
+      mountId: "cleat",
+      illuminationId: "halo",
+      patinaId: "matte",
+      plaqueId: "brass",
+      borderId: "rosette",
+      addOns: ["tray"],
+    },
+  },
+];

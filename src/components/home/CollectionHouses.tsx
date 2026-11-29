@@ -81,7 +81,7 @@ export default function CollectionHouses() {
                     )}
                   </div>
                   <div className="mt-3.5 flex items-center justify-between">
-                    <p className="text-[10px] tracking-[0.18em] text-ink/45 uppercase">
+                    <p className="text-[11px] font-medium tracking-[0.16em] text-ink/70 uppercase">
                       {collection.tagline}
                     </p>
                     <span className="text-[10px] tracking-[0.16em] text-gold uppercase opacity-0 transition-opacity duration-500 group-hover:opacity-100">

@@ -20,11 +20,11 @@ export default function Manifesto() {
           </div>
           <div className="absolute -bottom-8 -right-4 hidden w-[210px] border border-ink/10 bg-ivory p-5 shadow-[0_24px_60px_-40px_rgba(20,18,15,0.6)] sm:block lg:-right-10">
             <p className="font-display text-[34px] leading-none">47</p>
-            <p className="mt-1 text-[9px] tracking-[0.22em] text-ink/45 uppercase">
+            <p className="mt-1 text-[10.5px] font-medium tracking-[0.18em] text-ink/70 uppercase">
               Years at the bench
             </p>
             <div className="mt-3 h-px w-full bg-ink/10" />
-            <p className="mt-3 text-[10px] leading-5 text-ink/55">
+            <p className="mt-3 text-[12px] leading-5 text-ink/75">
               Three generations of gilders, one workshop behind Bruton Place.
             </p>
           </div>
@@ -46,7 +46,7 @@ export default function Manifesto() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="mt-7 space-y-5 text-[13.5px] leading-[1.9] text-ink/65">
+            <div className="mt-7 space-y-5 text-[15.5px] leading-[1.9] text-ink/80">
               <p>
                 Studio Ayena began in 1978 with a single giltwood frame bought at
                 a Normandy house sale, restored on a kitchen table in South
@@ -77,13 +77,13 @@ export default function Manifesto() {
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="font-display text-[26px] leading-none">{stat.value}</p>
-                  <p className="mt-1.5 text-[8.5px] leading-4 tracking-[0.18em] text-ink/40 uppercase">
+                  <p className="mt-1.5 text-[10.5px] leading-4 tracking-[0.14em] text-ink/65 uppercase">
                     {stat.label}
                   </p>
                 </div>
               ))}
             </div>
-            <Link href="/about" className="link-u mt-8 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase">
+            <Link href="/about" className="link-u mt-8 inline-flex items-center gap-2 text-[11.5px] font-medium tracking-[0.16em] uppercase">
               Read our story
               <ArrowRight className="size-3.5" />
             </Link>

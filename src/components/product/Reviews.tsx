@@ -68,7 +68,7 @@ export default function Reviews({
                     />
                   ))}
                 </div>
-                <p className="mt-1 text-[9.5px] tracking-[0.14em] text-ink/45 uppercase">
+                <p className="mt-1 text-[11px] tracking-[0.12em] text-ink/70 uppercase">
                   {reviews.length} verified {reviews.length === 1 ? "review" : "reviews"}
                 </p>
               </div>
@@ -100,7 +100,7 @@ export default function Reviews({
             >
               Write a review
             </button>
-            <p className="mt-3 text-[9.5px] leading-4 text-ink/40">
+            <p className="mt-3 text-[11.5px] leading-5 text-ink/65">
               Reviews are verified against the order record. We never edit or
               remove a review.
             </p>
@@ -125,7 +125,7 @@ export default function Reviews({
                   </button>
                 ))}
               </div>
-              <label className="flex items-center gap-2 text-[9px] tracking-[0.12em] text-ink/45 uppercase">
+              <label className="flex items-center gap-2 text-[11px] tracking-[0.1em] text-ink/70 uppercase">
                 Sort
                 <select
                   value={sort}
@@ -148,7 +148,7 @@ export default function Reviews({
                         {initials(review.author)}
                       </span>
                       <div>
-                        <p className="flex flex-wrap items-center gap-2 text-[11.5px]">
+                        <p className="flex flex-wrap items-center gap-2 text-[13px]">
                           {review.author}
                           {review.verified && (
                             <span className="flex items-center gap-1 text-[8.5px] tracking-[0.1em] text-sage uppercase">
@@ -156,7 +156,7 @@ export default function Reviews({
                             </span>
                           )}
                         </p>
-                        <p className="text-[9px] tracking-[0.14em] text-ink/40 uppercase">
+                        <p className="text-[11px] tracking-[0.12em] text-ink/65 uppercase">
                           {review.location}
                           {review.home ? ` · ${review.home}` : ""}
                         </p>
@@ -178,7 +178,7 @@ export default function Reviews({
                     <p className="text-[11px] font-normal">{review.title}</p>
                   </div>
 
-                  <p className="mt-2 max-w-[620px] text-[12.5px] leading-[1.85] text-ink/65">
+                  <p className="mt-2 max-w-[620px] text-[14px] leading-[1.85] text-ink/80">
                     {review.body}
                   </p>
 

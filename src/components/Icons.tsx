@@ -162,6 +162,29 @@ export const Heart = (props: IconProps) => (
   </svg>
 );
 
+export const Clock = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <circle cx="12" cy="12" r="8.6" />
+    <path d="M12 7.4V12l3.2 2" />
+  </svg>
+);
+
+export const Palette = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="M12 3.6a8.4 8.4 0 1 0 0 16.8c1.4 0 2-.9 2-1.8s-.6-1.6-.6-2.4c0-1 .8-1.7 1.9-1.7h1.5a2.6 2.6 0 0 0 2.6-2.6C19.4 6.6 16.1 3.6 12 3.6Z" />
+    <circle cx="8.3" cy="10" r="1" fill="currentColor" stroke="none" />
+    <circle cx="11.4" cy="7.6" r="1" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="9.2" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const Ruler2 = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="M3.6 16.4 16.4 3.6l4 4L7.6 20.4z" />
+    <path d="M7 13l1.6 1.6M10 10l1.6 1.6M13 7l1.6 1.6" />
+  </svg>
+);
+
 export const Lock = (props: IconProps) => (
   <svg {...base} {...props}>
     <rect x="4.8" y="10.5" width="14.4" height="9.5" rx="1.8" />

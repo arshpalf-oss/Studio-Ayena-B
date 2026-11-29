@@ -8,7 +8,7 @@ type RevealProps = {
   as?: ElementType;
   className?: string;
   delay?: number;
-  variant?: "up" | "image" | "mask";
+  variant?: "up" | "image" | "mask" | "scale" | "stagger" | "slide-left" | "slide-right";
   once?: boolean;
 };
 
@@ -54,7 +54,17 @@ export default function Reveal({
     <Tag
       ref={ref as never}
       className={cn(
-        variant === "image" ? "reveal-img" : "reveal",
+        variant === "image"
+          ? "reveal-img"
+          : variant === "scale"
+            ? "reveal-scale"
+            : variant === "stagger"
+              ? "stagger"
+              : variant === "slide-left"
+                ? "reveal-slide-left"
+                : variant === "slide-right"
+                  ? "reveal-slide-right"
+                  : "reveal",
         visible && "is-in",
         className,
       )}

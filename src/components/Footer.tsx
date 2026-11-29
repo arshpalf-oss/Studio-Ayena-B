@@ -49,12 +49,12 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.15fr_0.85fr_0.85fr_1.1fr]">
           <div>
             <Logo tone="ivory" />
-            <p className="mt-6 max-w-[300px] text-[13px] leading-6 text-ivory/55">
+            <p className="mt-6 max-w-[300px] text-[14px] leading-6 text-ivory/80">
               A house of decorative, antique and commissioned mirrors. Carved,
               gilded and hung by hand since 1978.
             </p>
 
-            <div className="mt-7 space-y-2.5 text-[12px] text-ivory/60">
+            <div className="mt-7 space-y-2.5 text-[13.5px] text-ivory/80">
               <a
                 href="tel:+442079460018"
                 className="flex items-center gap-2.5 transition-colors hover:text-gilt"
@@ -95,13 +95,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="eyebrow text-ivory/35">The collection</p>
+            <p className="eyebrow text-ivory/70">The collection</p>
             <ul className="mt-5 space-y-2.5">
               {shopLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="link-u text-[12px] text-ivory/65 transition-colors hover:text-ivory"
+                    className="link-u text-[13.5px] text-ivory/85 transition-colors hover:text-ivory"
                   >
                     {link.label}
                   </Link>
@@ -111,13 +111,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="eyebrow text-ivory/35">The house</p>
+            <p className="eyebrow text-ivory/70">The house</p>
             <ul className="mt-5 space-y-2.5">
               {houseLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="link-u text-[12px] text-ivory/65 transition-colors hover:text-ivory"
+                    className="link-u text-[13.5px] text-ivory/85 transition-colors hover:text-ivory"
                   >
                     {link.label}
                   </Link>
@@ -130,7 +130,7 @@ export default function Footer() {
                 <li key={collection.id}>
                   <Link
                     href={`/collections/${collection.id}`}
-                    className="link-u text-[12px] text-ivory/65 transition-colors hover:text-ivory"
+                    className="link-u text-[13.5px] text-ivory/85 transition-colors hover:text-ivory"
                   >
                     {collection.name}
                   </Link>
@@ -140,7 +140,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="eyebrow text-ivory/35">The Ayena letter</p>
+            <p className="eyebrow text-ivory/70">The Ayena letter</p>
             <p className="mt-4 max-w-[320px] font-display text-[25px] leading-[1.15] text-ivory/90">
               Newly authenticated pieces,
               <span className="text-gilt italic"> before they are listed.</span>
@@ -181,7 +181,7 @@ export default function Footer() {
                 )}
               </p>
             </form>
-            <p className="mt-3 text-[10px] leading-5 tracking-[0.04em] text-ivory/30">
+            <p className="mt-3 text-[11.5px] leading-5 tracking-[0.03em] text-ivory/65">
               By subscribing you agree to our privacy policy. Unsubscribe in one
               click, always.
             </p>
@@ -189,14 +189,14 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-6 border-t border-ivory/10 pt-7 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[9px] tracking-[0.16em] text-ivory/35 uppercase">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10.5px] tracking-[0.16em] text-ivory/70 uppercase">
             <span>© {new Date().getFullYear()} Studio Ayena</span>
             <span className="hidden h-3 w-px bg-ivory/15 sm:block" />
             <span>Est. 1978 · London · Paris</span>
             <span className="hidden h-3 w-px bg-ivory/15 sm:block" />
             <span>Company No. 08914772</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[9px] tracking-[0.16em] text-ivory/35 uppercase">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10.5px] tracking-[0.16em] text-ivory/70 uppercase">
             <Link href="/policies/terms" className="transition-colors hover:text-ivory/70">
               Terms
             </Link>

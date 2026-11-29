@@ -44,7 +44,7 @@ export default function AtelierTeaser() {
               your room
               <span className="italic text-gilt"> has been missing.</span>
             </h2>
-            <p className="mt-6 max-w-[440px] text-[13.5px] leading-[1.9] text-ivory/65">
+            <p className="mt-6 max-w-[440px] text-[15px] leading-[1.9] text-ivory/85">
               Choose a silhouette, a finish and a glass, then set your own
               dimensions. Our draughtsman sends an elevation within five days;
               the atelier carves, gilds and silveres to your wall.
@@ -53,7 +53,7 @@ export default function AtelierTeaser() {
 
           <Reveal delay={120} className="mt-9 space-y-7">
             <div>
-              <p className="eyebrow text-ivory/35">Silhouette</p>
+              <p className="eyebrow text-ivory/70">Silhouette</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {silhouettes.map((option) => (
                   <button
@@ -74,7 +74,7 @@ export default function AtelierTeaser() {
             </div>
 
             <div>
-              <p className="eyebrow text-ivory/35">Finish</p>
+              <p className="eyebrow text-ivory/70">Finish</p>
               <div className="mt-3 flex flex-wrap items-center gap-2.5">
                 {frames.map((option) => (
                   <button
@@ -103,7 +103,7 @@ export default function AtelierTeaser() {
 
             <div className="grid grid-cols-2 gap-6">
               <div>
-                <p className="eyebrow text-ivory/35">Glass</p>
+                <p className="eyebrow text-ivory/70">Glass</p>
                 <select
                   aria-label="Glass finish"
                   value={glass.id}
@@ -120,7 +120,7 @@ export default function AtelierTeaser() {
                 </select>
               </div>
               <div>
-                <p className="eyebrow text-ivory/35">Scale</p>
+                <p className="eyebrow text-ivory/70">Scale</p>
                 <select
                   aria-label="Scale"
                   value={size.id}
@@ -139,15 +139,31 @@ export default function AtelierTeaser() {
             </div>
           </Reveal>
 
-          <Reveal delay={200} className="mt-9 flex flex-wrap items-center gap-5 border-t border-ivory/12 pt-6">
+          <Reveal delay={160} className="mt-8 grid grid-cols-2 gap-2 text-[11.5px] text-ivory/75 sm:grid-cols-4">
+            {[
+              ["Silhouettes", "8 forms"],
+              ["Frames", "8 finishes"],
+              ["Glass", "5 reflections"],
+              ["Inscription", "3 scripts"],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-sm border border-ivory/15 px-3 py-2">
+                <span className="block text-[10px] tracking-[0.16em] text-gilt uppercase">
+                  {value}
+                </span>
+                {label}
+              </div>
+            ))}
+          </Reveal>
+
+          <Reveal delay={200} className="mt-7 flex flex-wrap items-center gap-5 border-t border-ivory/15 pt-6">
             <div>
-              <p className="text-[9px] tracking-[0.2em] text-ivory/40 uppercase">
+              <p className="text-[10.5px] tracking-[0.18em] text-ivory/70 uppercase">
                 Indicative commission
               </p>
               <p className="mt-1 font-display text-[30px] leading-none text-gilt">
                 {formatPrice(estimate)}
               </p>
-              <p className="mt-1 text-[9px] tracking-[0.08em] text-ivory/35">
+              <p className="mt-1 text-[11px] tracking-[0.06em] text-ivory/65">
                 from, includes engraving options · {formatPrice(engravingPrice)} each
               </p>
             </div>
@@ -218,14 +234,14 @@ export default function AtelierTeaser() {
                 </div>
               </div>
             </div>
-            <div className="absolute inset-x-6 bottom-4 flex items-center justify-between border-t border-ivory/15 pt-3 text-[9px] tracking-[0.16em] text-ivory/45 uppercase">
+            <div className="absolute inset-x-6 bottom-4 flex items-center justify-between border-t border-ivory/15 pt-3 text-[11px] tracking-[0.14em] text-ivory/75 uppercase">
               <span>{silhouette.name}</span>
               <span>
                 H {size.h} × W {size.w} cm
               </span>
             </div>
           </div>
-          <p className="mt-4 text-center text-[9px] tracking-[0.2em] text-ivory/30 uppercase">
+          <p className="mt-4 text-center text-[11px] tracking-[0.18em] text-ivory/60 uppercase">
             Live material preview · final rendering issued by the atelier
           </p>
         </Reveal>

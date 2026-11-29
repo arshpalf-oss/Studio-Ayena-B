@@ -20,7 +20,8 @@ const primaryLinks = [
 ];
 
 const announcement = [
-  "Complimentary white-glove delivery on orders above £2,500",
+  "Complimentary white-glove delivery above ₹2,50,000",
+  "All prices in ₹ INR · duties included",
   "Private viewings at the Mayfair atelier, by appointment",
   "Autumn heritage edit — newly authenticated pieces",
 ];
@@ -33,13 +34,18 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [notice, setNotice] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [bump, setBump] = useState(false);
   const lastY = useRef(0);
+  const lastCount = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       setScrolled(y > 24);
-      setHidden(y > 220 && y > lastY.current && !menuOpen && !searchOpen);
+      setProgress(Math.min(1, y / max));
+      setHidden(y > 240 && y > lastY.current && !menuOpen && !searchOpen);
       lastY.current = y;
     };
     onScroll();
@@ -69,25 +75,35 @@ export default function Header() {
     return () => clearInterval(id);
   }, [menuOpen]);
 
+  // Pop the cart button whenever the basket grows.
+  useEffect(() => {
+    if (count > lastCount.current && hydrated) {
+      setBump(true);
+      const id = setTimeout(() => setBump(false), 620);
+      lastCount.current = count;
+      return () => clearTimeout(id);
+    }
+    lastCount.current = count;
+    return;
+  }, [count, hydrated]);
+
   const cartLabel = hydrated ? (count > 99 ? "99+" : String(count)) : "0";
-  // Over the full-bleed home hero the bar is transparent, so it must go ivory.
-  const darkTone = pathname === "/" && !scrolled && !menuOpen;
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color,backdrop-filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
           scrolled || menuOpen
-            ? "border-b border-ink/10 bg-ivory/92 backdrop-blur-xl"
-            : "border-b border-transparent bg-gradient-to-b from-ink/55 via-ink/20 to-transparent",
+            ? "border-ink/15 bg-ivory/95 shadow-[0_18px_40px_-32px_rgba(15,13,10,0.55)] backdrop-blur-xl"
+            : "border-ink/12 bg-linen/95 backdrop-blur-md",
         )}
       >
         <div
           className={cn(
             "overflow-hidden border-b border-ink/8 bg-ink text-ivory transition-[max-height,opacity] duration-700",
-            scrolled || darkTone ? "max-h-0 opacity-0" : "max-h-9 opacity-100",
+            scrolled || pathname === "/" ? "max-h-0 opacity-0" : "max-h-9 opacity-100",
           )}
         >
           <div className="shell flex h-9 items-center justify-center gap-3 overflow-hidden">
@@ -97,7 +113,7 @@ export default function Header() {
                 <p
                   key={item}
                   className={cn(
-                    "absolute inset-0 text-[10px] tracking-[0.2em] uppercase transition-all duration-700",
+                    "absolute inset-0 flex items-center justify-center gap-2 text-[11.5px] font-medium tracking-[0.16em] uppercase transition-all duration-700",
                     index === notice
                       ? "translate-y-0 opacity-100"
                       : "pointer-events-none translate-y-3 opacity-0",
@@ -123,24 +139,25 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "link-u text-[10px] tracking-[0.2em] uppercase transition-colors duration-300",
-                  darkTone
-                    ? "text-ivory/80 hover:text-gilt"
-                    : pathname === link.href.split("?")[0]
-                      ? "text-ink hover:text-gold"
-                      : "text-ink/70 hover:text-gold",
+                  "group relative py-2 text-[12.5px] font-medium tracking-[0.16em] uppercase transition-colors duration-300",
+                  pathname === link.href.split("?")[0]
+                    ? "text-ink"
+                    : "text-ink/80 hover:text-ink",
                 )}
               >
                 {link.label}
+                <span
+                  className={cn(
+                    "absolute -bottom-0.5 left-0 h-[2px] w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100",
+                    pathname === link.href.split("?")[0] && "scale-x-100",
+                  )}
+                />
               </Link>
             ))}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className={cn(
-                "group flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase transition-colors",
-                darkTone ? "text-ivory/80 hover:text-gilt" : "text-ink/70 hover:text-gold",
-              )}
+              className="group flex items-center gap-2 py-2 text-[12.5px] font-medium tracking-[0.16em] text-ink/80 uppercase transition-colors hover:text-ink"
               aria-haspopup="dialog"
             >
               Maison
@@ -154,63 +171,67 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className={cn(
-              "flex size-10 items-center justify-center lg:hidden",
-              darkTone ? "text-ivory" : "text-ink",
-            )}
+            className="flex size-11 items-center justify-center text-ink transition-colors hover:text-gold lg:hidden"
             aria-label="Open menu"
           >
             <Menu className="size-5" />
           </button>
 
-          <Logo className="justify-self-center" tone={darkTone ? "ivory" : "ink"} />
+          <Logo className="justify-self-center" />
 
           <div className="flex items-center justify-end gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className={cn(
-                "group flex size-10 items-center justify-center transition-colors",
-                darkTone ? "text-ivory/85 hover:text-gilt" : "text-ink/80 hover:text-gold",
-              )}
+              className="group flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-parchment hover:text-gold"
               aria-label="Search the collection"
             >
               <Search className="size-[18px] transition-transform duration-500 group-hover:scale-110" />
             </button>
             <Link
               href="/atelier"
-              className={cn(
-                "link-u mr-2 hidden text-[10px] tracking-[0.2em] uppercase transition-colors md:block",
-                darkTone ? "text-ivory/80 hover:text-gilt" : "text-ink/70 hover:text-gold",
-              )}
+              className="mr-1 hidden border-b border-ink/40 pb-0.5 text-[11.5px] font-medium tracking-[0.16em] text-ink uppercase transition-colors hover:border-gold hover:text-gold md:block"
             >
               Commission
             </Link>
             <button
               type="button"
               onClick={openCart}
-              className={cn(
-                "group relative flex h-10 items-center gap-2 pl-2 pr-1 transition-colors",
-                darkTone ? "text-ivory/85 hover:text-gilt" : "text-ink/80 hover:text-gold",
-              )}
+              className="group relative ml-1 flex h-11 items-center gap-2.5 rounded-full border border-ink/15 bg-parchment/60 px-3.5 transition-all duration-400 hover:border-ink hover:bg-ink hover:text-ivory"
               aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
             >
-              <Bag className="size-[19px] transition-transform duration-500 group-hover:-translate-y-0.5" />
-              <span className="min-w-[14px] text-[10px] tracking-[0.1em] tabular-nums">
+              <Bag
+                className={cn(
+                  "size-[19px] transition-transform duration-500 group-hover:-translate-y-0.5",
+                  bump && "animate-[cartPop_0.6s_cubic-bezier(0.22,1,0.36,1)]",
+                )}
+              />
+              <span className="min-w-[16px] text-[12.5px] font-medium tracking-[0.04em] tabular-nums">
                 {cartLabel}
               </span>
               {hydrated && count > 0 && (
-                <span
-                  className={cn(
-                    "absolute right-0 top-2 size-1.5 rounded-full",
-                    darkTone ? "bg-gilt" : "bg-gold",
-                  )}
-                />
+                <span className="absolute -right-0.5 -top-0.5 grid size-[18px] place-items-center rounded-full bg-gold text-[9.5px] font-semibold text-ink">
+                  {count > 9 ? "9+" : count}
+                </span>
               )}
             </button>
           </div>
         </div>
+        <span
+          aria-hidden
+          className="scroll-progress"
+          style={{ transform: `scaleX(${progress})` }}
+        />
       </header>
+
+      <style>{`
+        @keyframes cartPop {
+          0% { transform: scale(1) rotate(0deg); }
+          35% { transform: scale(1.28) rotate(-8deg); }
+          70% { transform: scale(0.95) rotate(4deg); }
+          100% { transform: scale(1) rotate(0deg); }
+        }
+      `}</style>
 
       {/* Slide-over navigation */}
       <div
@@ -267,14 +288,14 @@ export default function Header() {
                   className="group flex items-baseline justify-between border-b border-ink/8 py-4 transition-colors hover:text-gold"
                 >
                   <span className="flex items-baseline gap-4">
-                    <span className="text-[9px] tracking-[0.2em] text-ink/35 tabular-nums">
+                    <span className="text-[11px] font-medium tracking-[0.18em] text-gold tabular-nums">
                       0{index + 1}
                     </span>
-                    <span className="font-display text-[clamp(1.6rem,4.6vw,2.4rem)] leading-none">
+                    <span className="font-display text-[clamp(1.9rem,5vw,2.7rem)] leading-none">
                       {link.label}
                     </span>
                   </span>
-                  <span className="text-[10px] tracking-[0.18em] text-ink/30 uppercase transition-transform duration-500 group-hover:translate-x-1">
+                  <span className="text-[13px] text-ink/50 uppercase transition-all duration-500 group-hover:translate-x-1.5 group-hover:text-gold">
                     →
                   </span>
                 </Link>
@@ -287,7 +308,7 @@ export default function Header() {
                 <Link
                   key={collection.id}
                   href={`/collections/${collection.id}`}
-                  className="border-b border-ink/8 py-2.5 text-[11px] tracking-[0.12em] text-ink/60 uppercase transition-colors hover:text-gold"
+                  className="border-b border-ink/10 py-3 text-[12.5px] font-medium tracking-[0.1em] text-ink/75 uppercase transition-colors hover:text-gold"
                 >
                   {collection.name}
                 </Link>
@@ -296,7 +317,7 @@ export default function Header() {
                 <Link
                   key={category}
                   href={`/shop?category=${category}`}
-                  className="border-b border-ink/8 py-2.5 text-[11px] tracking-[0.12em] text-ink/60 uppercase transition-colors hover:text-gold"
+                  className="border-b border-ink/10 py-3 text-[12.5px] font-medium tracking-[0.1em] text-ink/75 uppercase transition-colors hover:text-gold"
                 >
                   {category}
                 </Link>
@@ -305,20 +326,20 @@ export default function Header() {
 
             <div className="mt-10 grid gap-4 rounded-sm bg-parchment/70 p-6 sm:grid-cols-2">
               <div>
-                <p className="eyebrow text-ink/40">Concierge</p>
-                <a href="tel:+442079460018" className="mt-2 block text-sm">
+                <p className="eyebrow text-ink/70">Concierge</p>
+                <a href="tel:+442079460018" className="mt-2 block text-[15px]">
                   +44 20 7946 0018
                 </a>
                 <a
                   href="mailto:concierge@studioayena.com"
-                  className="mt-1 block text-sm text-ink/60"
+                  className="mt-1 block text-[14px] text-ink/75"
                 >
                   concierge@studioayena.com
                 </a>
               </div>
               <div>
-                <p className="eyebrow text-ink/40">Atelier</p>
-                <p className="mt-2 text-sm leading-6 text-ink/60">
+                <p className="eyebrow text-ink/70">Atelier</p>
+                <p className="mt-2 text-[14px] leading-6 text-ink/75">
                   14 Bruton Place
                   <br />
                   Mayfair, London W1J 6NE

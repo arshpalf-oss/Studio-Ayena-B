@@ -21,7 +21,7 @@ export default function ShippingPage() {
       intro="A mirror is the least forgiving object to ship. Every piece travels crated in ply, insured to full value, and is installed by our own fitters wherever we deliver."
       aside={{
         title: "The short version",
-        body: "Complimentary white-glove install above £2,500. Insured to full value. 30-day returns on stock pieces; commissions are non-returnable once carving begins.",
+        body: "Complimentary white-glove install above ₹2,50,000. Insured to full value. 30-day returns on stock pieces; commissions are non-returnable once carving begins.",
         href: "/shop",
         cta: "Browse the vault",
       }}
@@ -30,7 +30,7 @@ export default function ShippingPage() {
           heading: "White-glove delivery & installation",
           body: [
             "Two fitters deliver, unpack, survey the wall, install the anchors, hang and level the piece, then remove every scrap of packaging. Allow 45–90 minutes.",
-            "Complimentary on orders above £2,500 within mainland UK, France, Belgium, the Netherlands and Germany. £95 elsewhere in those territories.",
+            "Complimentary on orders above ₹2,50,000 within mainland UK, France, Belgium, the Netherlands and Germany. ₹9,500 elsewhere in those territories.",
           ],
           list: [
             "Level checked against the cornice, not the floor",
@@ -42,14 +42,14 @@ export default function ShippingPage() {
         {
           heading: "Insured courier",
           body: [
-            "For smaller pieces, or where you prefer to hang it yourself, we ship crated by insured courier with a fixing kit matched to your wall type. £45, 3–5 working days.",
+            "For smaller pieces, or where you prefer to hang it yourself, we ship crated by insured courier with a fixing kit matched to your wall type. ₹4,500, 3–5 working days.",
           ],
         },
         {
           heading: "International",
           body: [
             "We ship to 38 countries. Crated sea freight for monumental pieces (4–8 weeks), air freight for smaller works (7–10 days). Duties and taxes are prepaid by Studio Ayena for the EU, US, UAE, Switzerland and Singapore.",
-            "For destinations outside that list, the concierge will quote duties and brokerage before you commit.",
+            "For destinations outside that list, the concierge will quote duties and brokerage before you commit — all quotes in ₹ INR.",
           ],
         },
         {

@@ -7,7 +7,8 @@ blackened bronze, and wholly bespoke commissions designed from scratch.
 
 Built with **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 ·
 self-hosted Cormorant Garamond & Jost**, plus art-directed, AI-generated
-editorial photography stored in `public/images`.
+editorial photography in `public/images`. All prices are in **₹ INR** with
+Indian digit grouping.
 
 ---
 
@@ -18,9 +19,9 @@ editorial photography stored in `public/images`.
 | **Home** | Cinematic parallax hero, ticker, house manifesto, four collection "houses", curated edit with live filters, spotlight piece, live bespoke preview, craft process, testimonial carousel, journal teaser, service strip |
 | **Shop** | 12 seeded products · filters for house, category, silhouette, material group, price band, availability · 5 sort modes · shareable URL state · mobile filter drawer |
 | **Product** | Gallery with thumbnails, mobile swipe rail and full-screen lightbox · size variants, engraving add-on, quantity · four tabs (piece / provenance / spec / care) · rating breakdown and verified reviews · JSON-LD |
-| **Cart** | Persistent `localStorage` cart · slide-out drawer · free-delivery progress meter · care-kit upsell · gift note · quantity controls |
+| **Cart** | Persistent `localStorage` cart · animated drawer with stepper, shimmering free-delivery meter, rising highlight on added lines, upsell rail, gift note, undoable removals and toast stack |
 | **Checkout** | 3-step validation (delivery → payment → confirmation) · shipping methods · installation add-on · VAT · order confirmation screen with dossier steps |
-| **Bespoke Atelier** | 6-step configurator: silhouette, dimensions, frame finish, glass, inscription, review. Live CSS material preview, indicative quote, 25% deposit, adds a bespoke line to the cart |
+| **Bespoke Atelier** | 7-step configurator: silhouette (8), dimensions with cm sliders, frame finish (8) + patina, glass (5) + edge, mount (4) + illumination (3), inscription with script and plaque metal, review. Pointer-reactive mirror preview with sunburst rays, backlight halo, sconces and engraved plaque. Live quote, 25% deposit, adds a bespoke line to the cart |
 | **Plus** | Journal index + articles, About, Contact form, Shipping, Care, Gift cards, Privacy, Terms, 404, sitemap, robots, SVG icon |
 
 Everything is responsive from 320 px to ultrawide, keyboard navigable,
@@ -77,6 +78,6 @@ src/
 * Product imagery is AI-generated for this build. Replace the files in
   `public/images/products/` with real photography when available; keep the same
   filenames and everything (including art-directed crops) keeps working.
-* Prices are in GBP and stored as whole pounds.
+* Prices are in INR (₹) and stored as whole rupees; `formatPrice` handles Indian grouping.
 
 See `DEPLOYMENT.md` for a step-by-step Vercel deployment guide.

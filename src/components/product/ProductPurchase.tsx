@@ -24,7 +24,7 @@ export default function ProductPurchase({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
 
   const variant = SIZE_VARIANTS.find((entry) => entry.id === size) ?? SIZE_VARIANTS[0];
-  const engravingPrice = engravingOn && engraving.trim() ? 690 : 0;
+  const engravingPrice = engravingOn && engraving.trim() ? 69000 : 0;
   const unit = Math.round(product.price * (1 + variant.delta)) + engravingPrice;
   const total = unit * quantity;
   const maxQty = product.inStock ? Math.max(1, Math.min(6, product.stock || 6)) : 6;
@@ -79,7 +79,7 @@ export default function ProductPurchase({ product }: { product: Product }) {
             </span>
           </div>
           <p className="mt-1.5 text-[9px] tracking-[0.12em] text-ink/40 uppercase">
-            {total >= 2500 ? "Delivery included" : "+ £95 white-glove"} · Duties paid
+            {total >= 250000 ? "Delivery included" : "+ ₹9,500 white-glove"} · Duties paid
           </p>
         </div>
       </div>
@@ -174,7 +174,7 @@ export default function ProductPurchase({ product }: { product: Product }) {
             </span>
             <span className="text-[11.5px]">
               Add a hand-engraved inscription
-              <span className="ml-1.5 text-ink/40">— {formatPrice(690)}</span>
+              <span className="ml-1.5 text-ink/65">— {formatPrice(69000)}</span>
             </span>
           </span>
           <span className="text-[9px] tracking-[0.1em] text-ink/35 uppercase">Plinth plate</span>

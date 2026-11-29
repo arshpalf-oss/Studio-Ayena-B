@@ -1,209 +1,158 @@
 "use client";
 
-import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
   basePrice,
+  bevels,
   engravingPrice,
   frames,
   glasses,
+  illuminations,
+  mounts,
+  patinas,
+  plaques,
+  scripts,
   silhouettes,
   sizeOptions,
 } from "@/data/atelier";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { ArrowRight, Check, Hammer, Ruler, Shield, Sparkle } from "../Icons";
+import { ArrowRight, Check, Clock, Hammer, Ruler, Shield, Sparkle } from "../Icons";
+import MirrorPreview, { type PreviewState } from "./MirrorPreview";
 
-const timeline = ["0–5 days", "5–12 days", "12–60 days", "60–70 days"];
+const STEPS = [
+  { id: "silhouette", label: "Silhouette", hint: "The form" },
+  { id: "size", label: "Dimensions", hint: "The scale" },
+  { id: "frame", label: "Frame", hint: "The finish" },
+  { id: "glass", label: "Glass", hint: "The reflection" },
+  { id: "detail", label: "Details", hint: "Bevel · light · mount" },
+  { id: "inscription", label: "Inscription", hint: "The words" },
+  { id: "review", label: "Review", hint: "Your brief" },
+] as const;
 
-const stepLabels = [
-  "Silhouette",
-  "Dimensions",
-  "Frame",
-  "Glass",
-  "Inscription",
-  "Review",
-];
+type StepId = (typeof STEPS)[number]["id"];
 
 export default function AtelierBuilder() {
   const { addLine, openCart } = useCart();
+  const [stepId, setStepId] = useState<StepId>("silhouette");
   const [silhouette, setSilhouette] = useState(silhouettes[0]);
   const [size, setSize] = useState(sizeOptions[1]);
   const [frame, setFrame] = useState(frames[0]);
   const [glass, setGlass] = useState(glasses[1]);
+  const [bevel, setBevel] = useState(bevels[0]);
+  const [mount, setMount] = useState(mounts[0]);
+  const [illumination, setIllumination] = useState(illuminations[0]);
+  const [patina, setPatina] = useState(patinas[0]);
+  const [plaque, setPlaque] = useState(plaques[0]);
+  const [script, setScript] = useState(scripts[0]);
   const [engraving, setEngraving] = useState("");
   const [engravingOn, setEngravingOn] = useState(false);
-  const [finish, setFinish] = useState("matte");
-  const [step, setStep] = useState(0);
+  const [sizeNudge, setSizeNudge] = useState({ h: 0, w: 0 });
   const [added, setAdded] = useState(false);
 
+  const height = size.h + sizeNudge.h;
+  const width = size.w + sizeNudge.w;
+  const stepIndex = STEPS.findIndex((step) => step.id === stepId);
+
   const quote = useMemo(() => {
-    const frameAndGlass = basePrice + silhouette.price + frame.price + glass.price;
-    const areaFactor =
-      (size.h * size.w) / (sizeOptions[1].h * sizeOptions[1].w);
-    const finishAdjust = finish === "antique" ? 1.07 : finish === "bright" ? 1.04 : 1;
-    const engravingTotal = engravingOn && engraving.trim() ? engravingPrice : 0;
-    return Math.round(frameAndGlass * areaFactor * finishAdjust + engravingTotal);
-  }, [silhouette, size, frame, glass, finish, engraving, engravingOn]);
+    const parts =
+      basePrice +
+      silhouette.price +
+      frame.price +
+      glass.price +
+      bevel.price +
+      mount.price +
+      illumination.price +
+      plaque.price +
+      (engravingOn && engraving.trim() ? engravingPrice : 0);
+    const areaFactor = (height * width) / (sizeOptions[1].h * sizeOptions[1].w);
+    return Math.round(parts * areaFactor * patina.adjust);
+  }, [silhouette, frame, glass, bevel, mount, illumination, plaque, engraving, engravingOn, height, width, patina]);
 
   const deposit = Math.round(quote * 0.25);
+  const leadWeeks = matchLeadTime(mount, illumination);
+
+  const preview: PreviewState = {
+    silhouette,
+    frame,
+    glass,
+    height,
+    width,
+    bevel: bevel.id,
+    illumination: illumination.id,
+    engraving: engravingOn ? engraving : "",
+    scriptClass: script.className,
+    plaqueHex: plaque.hex,
+    patina: patina.id,
+    mount: mount.id,
+    finishNote: patina.name,
+  };
 
   const addCommission = () => {
     addLine({
-      productId: `bespoke-${silhouette.id}-${size.id}`,
+      productId: `bespoke-${silhouette.id}-${size.id}-${frame.id}`,
       slug: "atelier-commission",
       name: `Bespoke Commission — ${silhouette.name}`,
       subtitle: `${frame.name} · ${glass.name}`,
       price: quote,
       image: "/images/hero.jpg",
       quantity: 1,
-      sizeLabel: `${size.name} · H ${size.h} × W ${size.w} cm`,
-      finishLabel: `${frame.name} · ${glass.name} · ${finish} finish`,
+      sizeLabel: `${size.name} · H ${height} × W ${width} cm`,
+      finishLabel: `${frame.name} · ${glass.name} · ${patina.name} · ${bevel.name}`,
       engraving: engravingOn && engraving.trim() ? engraving : undefined,
       bespoke: true,
     });
     setAdded(true);
-    setTimeout(() => setAdded(false), 2400);
+    setTimeout(() => setAdded(false), 2600);
+  };
+
+  const go = (direction: 1 | -1) => {
+    const next = Math.max(0, Math.min(STEPS.length - 1, stepIndex + direction));
+    setStepId(STEPS[next].id);
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
-      {/* ---------- Preview ---------- */}
+    <div className="grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+      {/* ================= Preview column ================= */}
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <div className="relative overflow-hidden bg-umber p-6 md:p-8">
-          <div className="pointer-events-none absolute inset-0 opacity-40">
-            <div className="absolute -left-16 top-10 size-64 rounded-full bg-gold/25 blur-3xl" />
-            <div className="absolute -right-10 bottom-10 size-52 rounded-full bg-clay/25 blur-3xl" />
-          </div>
+        <MirrorPreview state={preview} onOpenDimensions={() => setStepId("size")} />
 
-          <div className="relative flex items-center justify-between">
-            <p className="text-[8.5px] tracking-[0.24em] text-ivory/50 uppercase">
-              Live material preview
-            </p>
-            <span className="flex items-center gap-1.5 border border-ivory/20 px-2.5 py-1 text-[8px] tracking-[0.16em] text-ivory/60 uppercase">
-              <span className="size-1 animate-pulse rounded-full bg-gilt" />
-              Atelier
-            </span>
-          </div>
-
-          <div className="relative mt-8 grid place-items-center pb-2">
-            <div
-              className="relative w-[70%] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ aspectRatio: `${silhouette.ratio < 1 ? 1 : silhouette.ratio}` }}
-            >
-              <div
-                className="relative h-full w-full overflow-hidden shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] transition-all duration-700"
-                style={{
-                  borderRadius: silhouette.radius,
-                  padding: frame.id === "plaster" ? 18 : frame.id === "gold" ? 16 : 11,
-                  background: `linear-gradient(148deg, ${frame.hex} 0%, ${frame.edge} 58%, ${frame.hex} 100%)`,
-                }}
+        <div className="mt-3 bg-ink px-5 py-4 text-ivory">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-[10.5px] tracking-[0.2em] text-ivory/65 uppercase">
+                Indicative commission
+              </p>
+              <p
+                key={quote}
+                className="mt-1 animate-[quotePop_0.45s_cubic-bezier(0.22,1,0.36,1)] font-display text-[32px] leading-none text-gilt tabular-nums"
               >
-                <div
-                  className="relative h-full w-full overflow-hidden"
-                  style={{ borderRadius: silhouette.radius }}
-                >
-                  <Image
-                    src="/images/products/triptych-palais.jpg"
-                    alt="Preview of the bespoke commission"
-                    fill
-                    sizes="(max-width: 1024px) 70vw, 420px"
-                    className="object-cover transition-all duration-700"
-                    style={{
-                      objectPosition: "55% 45%",
-                      filter:
-                        glass.id === "smoked"
-                          ? "saturate(0.62) brightness(0.58)"
-                          : glass.id === "antique"
-                            ? "sepia(0.24) saturate(0.88) brightness(1.05)"
-                            : "brightness(1.05) contrast(1.03)",
-                    }}
-                  />
-                  <div
-                    className="pointer-events-none absolute inset-0 transition-opacity duration-700"
-                    style={{ background: glass.wash }}
-                  />
-                  {glass.id === "bevel" && (
-                    <div className="pointer-events-none absolute inset-0 border-[12px] border-white/25" />
-                  )}
-                  {glass.id === "etched" && (
-                    <div className="pointer-events-none absolute inset-3 border border-white/40" style={{ borderRadius: silhouette.radius }} />
-                  )}
-                  {silhouette.id === "triptych" && (
-                    <>
-                      <div className="absolute inset-y-0 left-1/3 w-[3px] bg-black/30" />
-                      <div className="absolute inset-y-0 left-2/3 w-[3px] bg-black/30" />
-                    </>
-                  )}
-                  {silhouette.id === "octagon" && (
-                    <div
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, transparent 49.4%, rgba(247,243,236,0.18) 49.6%, rgba(247,243,236,0.18) 50.4%, transparent 50.6%)",
-                      }}
-                    />
-                  )}
-                  {engravingOn && engraving.trim() && (
-                    <span className="absolute bottom-4 left-1/2 max-w-[80%] -translate-x-1/2 truncate bg-ivory/85 px-3 py-1 font-display text-[10px] tracking-[0.14em] text-ink uppercase backdrop-blur">
-                      {engraving}
-                    </span>
-                  )}
-                </div>
-              </div>
-              {/* Floor reflection */}
-              <div
-                aria-hidden
-                className="absolute -left-2 -right-2 h-6 opacity-25 blur-md"
-                style={{
-                  top: "100%",
-                  background: `linear-gradient(to bottom, ${frame.edge}, transparent)`,
-                }}
-              />
+                {formatPrice(quote)}
+              </p>
+              <p className="mt-1.5 text-[11px] text-ivory/65">
+                25% deposit · {formatPrice(deposit)} to begin drawing
+              </p>
             </div>
-          </div>
-
-          <div className="relative mt-8 grid grid-cols-2 gap-2 text-[9px] text-ivory/55">
-            <span className="border border-ivory/10 px-3 py-2">
-              H {size.h} × W {size.w} cm
-            </span>
-            <span className="border border-ivory/10 px-3 py-2">
-              ≈ {Math.round((size.h * size.w) / 1200)} kg
-            </span>
-            <span className="border border-ivory/10 px-3 py-2">{frame.name}</span>
-            <span className="border border-ivory/10 px-3 py-2">{glass.name}</span>
-          </div>
-        </div>
-
-        <div className="mt-3 flex items-center justify-between bg-ink px-5 py-4 text-ivory">
-          <div>
-            <p className="text-[8.5px] tracking-[0.2em] text-ivory/45 uppercase">
-              Indicative commission
-            </p>
-            <p className="mt-1 font-display text-[26px] leading-none text-gilt">
-              {formatPrice(quote)}
-            </p>
-            <p className="mt-1 text-[9px] text-ivory/40">
-              25% deposit · {formatPrice(deposit)} to begin drawing
-            </p>
+            <div className="text-right">
+              <p className="flex items-center justify-end gap-1.5 text-[11px] tracking-[0.12em] text-ivory/65 uppercase">
+                <Clock className="size-3.5" /> {leadWeeks}
+              </p>
+              <p className="mt-1 text-[11px] text-ivory/55">Hand-made in London</p>
+            </div>
           </div>
           <button
             type="button"
             onClick={addCommission}
-            className={cn(
-              "btn btn-light min-w-[180px]",
-              added && "pointer-events-none",
-            )}
+            className={cn("btn btn-gold mt-4 w-full", added && "pointer-events-none")}
           >
             {added ? (
               <>
-                <Check className="size-3.5" /> In selection
+                <Check className="size-4" /> In your selection
               </>
             ) : (
               <>
-                Reserve commission
-                <ArrowRight className="size-3.5" />
+                Reserve commission <ArrowRight className="size-4" />
               </>
             )}
           </button>
@@ -211,236 +160,239 @@ export default function AtelierBuilder() {
         <button
           type="button"
           onClick={openCart}
-          className="mt-2 w-full text-center text-[9px] tracking-[0.16em] text-ink/45 uppercase underline underline-offset-4"
+          className="mt-2 w-full text-center text-[11px] tracking-[0.16em] text-ink/70 uppercase underline underline-offset-4 hover:text-gold"
         >
           View selection
         </button>
       </div>
 
-      {/* ---------- Controls ---------- */}
+      {/* ================= Controls column ================= */}
       <div>
-        <div className="no-scrollbar flex gap-1 overflow-x-auto border-b border-ink/10 pb-3">
-          {stepLabels.map((label, index) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => setStep(index)}
-              className={cn(
-                "flex shrink-0 items-center gap-2 px-2.5 py-1.5 text-[9px] tracking-[0.14em] uppercase transition-colors",
-                index === step ? "text-gold" : "text-ink/40 hover:text-ink",
-              )}
-            >
-              <span
-                className={cn(
-                  "grid size-4 place-items-center rounded-full border text-[7.5px]",
-                  index === step
-                    ? "border-gold bg-gold text-ivory"
-                    : index < step
-                      ? "border-gold/50 text-gold"
-                      : "border-ink/20",
-                )}
-              >
-                {index < step ? "✓" : index + 1}
-              </span>
-              {label}
-            </button>
-          ))}
+        {/* Progress rail */}
+        <div className="relative">
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-2">
+            {STEPS.map((step, index) => {
+              const done = index < stepIndex;
+              const active = index === stepIndex;
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => setStepId(step.id)}
+                  className={cn(
+                    "group flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 transition-all duration-400",
+                    active
+                      ? "border-ink bg-ink text-ivory"
+                      : done
+                        ? "border-gold/60 bg-gold/10 text-ink"
+                        : "border-ink/20 text-ink/70 hover:border-ink/50 hover:text-ink",
+                  )}
+                  aria-current={active ? "step" : undefined}
+                >
+                  <span
+                    className={cn(
+                      "grid size-5 place-items-center rounded-full text-[10px] font-medium",
+                      active
+                        ? "bg-gold text-ink"
+                        : done
+                          ? "bg-gold/25 text-ink"
+                          : "border border-ink/25",
+                    )}
+                  >
+                    {done ? <Check className="size-3" /> : index + 1}
+                  </span>
+                  <span className="text-[11.5px] font-medium tracking-[0.1em] uppercase">
+                    {step.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-ink/10">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-gold to-gilt transition-[width] duration-700 ease-out"
+              style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }}
+            />
+          </div>
         </div>
 
-        <div className="pt-6">
-          {step === 0 && (
-            <Field
+        <div key={stepId} className="animate-[stepIn_0.5s_cubic-bezier(0.22,1,0.36,1)] pt-6">
+          {stepId === "silhouette" && (
+            <Panel
               eyebrow="01 — Silhouette"
               title="Choose the form"
-              body="Each silhouette changes the presence of a room. An arch lifts; a sunburst performs; a rectangle holds the wall."
+              body="Each silhouette changes how a room is entered. An arch lifts the eye; a sunburst performs; a rectangle holds the wall."
             >
               <div className="grid gap-2.5 sm:grid-cols-2">
                 {silhouettes.map((option) => (
-                  <button
+                  <OptionCard
                     key={option.id}
-                    type="button"
+                    active={silhouette.id === option.id}
                     onClick={() => setSilhouette(option)}
-                    className={cn(
-                      "group flex items-start gap-4 border p-4 text-left transition-all duration-400",
-                      silhouette.id === option.id
-                        ? "border-ink bg-ink text-ivory"
-                        : "border-ink/12 hover:border-ink/35",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "mt-0.5 grid size-11 shrink-0 place-items-center border font-display text-lg transition-colors",
-                        silhouette.id === option.id
-                          ? "border-gilt/50 text-gilt"
-                          : "border-ink/15 text-ink/40",
-                      )}
-                      style={{ borderRadius: option.radius }}
-                    >
-                      {option.monogram}
-                    </span>
-                    <span className="flex-1">
-                      <span className="flex items-baseline justify-between gap-2">
-                        <span className="text-[12px]">{option.name}</span>
-                        <span
-                          className={cn(
-                            "text-[9px] tabular-nums",
-                            silhouette.id === option.id ? "text-gilt" : "text-ink/40",
-                          )}
-                        >
-                          {option.price ? `+${formatPrice(option.price)}` : "Included"}
-                        </span>
-                      </span>
+                    title={option.name}
+                    price={option.price}
+                    description={option.description}
+                    glyph={
                       <span
-                        className={cn(
-                          "mt-1 block text-[10px] leading-4",
-                          silhouette.id === option.id ? "text-ivory/55" : "text-ink/45",
-                        )}
+                        className="grid size-11 place-items-center border font-display text-lg"
+                        style={{ borderRadius: option.radius === "0" ? 2 : option.radius }}
                       >
-                        {option.description}
+                        {option.monogram}
                       </span>
-                    </span>
-                  </button>
+                    }
+                  />
                 ))}
               </div>
-            </Field>
+            </Panel>
           )}
 
-          {step === 1 && (
-            <Field
+          {stepId === "size" && (
+            <Panel
               eyebrow="02 — Dimensions"
               title="Set the scale"
-              body="Start from one of four atelier templates. Exact dimensions are confirmed on the drawing — additions and subtractions are welcomed."
+              body="Start from an atelier template, then fine-tune each dimension to your wall. The quote updates as you move."
             >
               <div className="grid gap-2.5">
                 {sizeOptions.map((option) => (
                   <button
                     key={option.id}
                     type="button"
-                    onClick={() => setSize(option)}
+                    onClick={() => {
+                      setSize(option);
+                      setSizeNudge({ h: 0, w: 0 });
+                    }}
                     className={cn(
-                      "flex items-center justify-between border px-4 py-3.5 text-left transition-all duration-400",
+                      "flex items-center justify-between rounded-sm border px-4 py-3.5 text-left transition-all duration-300",
                       size.id === option.id
                         ? "border-ink bg-ink text-ivory"
-                        : "border-ink/12 hover:border-ink/35",
+                        : "border-ink/20 hover:border-ink/50",
                     )}
                   >
-                    <span className="flex items-center gap-4">
+                    <span className="flex items-center gap-3.5">
                       <Ruler
-                        className={cn(
-                          "size-4",
-                          size.id === option.id ? "text-gilt" : "text-ink/40",
-                        )}
+                        className={cn("size-4", size.id === option.id ? "text-gilt" : "text-ink/50")}
                       />
                       <span>
-                        <span className="block text-[12px]">{option.name}</span>
+                        <span className="block text-[14px] font-medium">{option.name}</span>
                         <span
                           className={cn(
-                            "block text-[9.5px] tracking-[0.08em] uppercase",
-                            size.id === option.id ? "text-ivory/50" : "text-ink/40",
+                            "block text-[11.5px] tracking-[0.06em] uppercase",
+                            size.id === option.id ? "text-ivory/70" : "text-ink/60",
                           )}
                         >
                           {option.note}
                         </span>
                       </span>
                     </span>
-                    <span className="text-[10px] tabular-nums">
+                    <span className="text-[12px] tabular-nums">
                       H {option.h} × W {option.w} cm
                     </span>
                   </button>
                 ))}
               </div>
-              <div className="mt-4 flex flex-wrap items-center gap-3 border border-dashed border-ink/20 p-4">
-                <Sparkle className="size-4 text-gold" />
-                <p className="flex-1 text-[11px] leading-5 text-ink/55">
-                  Need an exact size — to the millimetre, to the cornice? The
-                  draughtsman will draw to your wall at no additional cost.
+
+              <div className="mt-5 space-y-5 rounded-sm border border-ink/15 bg-parchment/50 p-4">
+                <Slider
+                  label="Height"
+                  value={height}
+                  min={90}
+                  max={330}
+                  onChange={(value) => setSizeNudge((n) => ({ ...n, h: value - size.h }))}
+                />
+                <Slider
+                  label="Width"
+                  value={width}
+                  min={50}
+                  max={Math.round(height * 2.4)}
+                  onChange={(value) => setSizeNudge((n) => ({ ...n, w: value - size.w }))}
+                />
+                <p className="text-[11.5px] leading-5 text-ink/70">
+                  Final millimetre dimensions are agreed on the drawing. Overflow
+                  beyond these sliders is welcome — just tell the curator.
                 </p>
               </div>
-            </Field>
+            </Panel>
           )}
 
-          {step === 2 && (
-            <Field
+          {stepId === "frame" && (
+            <Panel
               eyebrow="03 — Frame"
               title="Choose a finish"
               body="Every finish is applied by hand. Metal and lacquer are left unlacquered so they age with the room."
             >
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {frames.map((option) => (
                   <button
                     key={option.id}
                     type="button"
                     onClick={() => setFrame(option)}
+                    aria-pressed={frame.id === option.id}
                     className={cn(
-                      "flex items-center gap-3.5 border p-3.5 text-left transition-all duration-400",
+                      "group flex flex-col items-start gap-2 rounded-sm border p-3 text-left transition-all duration-300",
                       frame.id === option.id
                         ? "border-ink bg-ink text-ivory"
-                        : "border-ink/12 hover:border-ink/35",
+                        : "border-ink/18 hover:border-ink/50",
                     )}
                   >
                     <span
-                      className="size-9 shrink-0 rounded-full ring-1 ring-inset ring-black/10"
+                      className="size-10 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.15)] transition-transform duration-500 group-hover:scale-105"
                       style={{
                         background: `radial-gradient(circle at 30% 26%, ${option.hex}, ${option.edge})`,
                       }}
                     />
-                    <span className="flex-1">
-                      <span className="flex items-baseline justify-between gap-2">
-                        <span className="text-[11.5px]">{option.name}</span>
-                        <span
-                          className={cn(
-                            "text-[9px] tabular-nums",
-                            frame.id === option.id ? "text-gilt" : "text-ink/40",
-                          )}
-                        >
-                          +{formatPrice(option.price)}
-                        </span>
-                      </span>
-                      <span
-                        className={cn(
-                          "mt-0.5 block text-[9.5px] leading-4",
-                          frame.id === option.id ? "text-ivory/50" : "text-ink/45",
-                        )}
-                      >
-                        {option.description}
-                      </span>
+                    <span className="text-[12.5px] leading-tight font-medium">
+                      {option.name}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-[11px] tabular-nums",
+                        frame.id === option.id ? "text-gilt" : "text-ink/60",
+                      )}
+                    >
+                      {option.price ? `+${formatPrice(option.price)}` : "Included"}
                     </span>
                   </button>
                 ))}
               </div>
 
+              <p className="mt-4 text-[12px] leading-6 text-ink/70">{frame.description}</p>
+
               <div className="mt-5">
-                <p className="eyebrow text-ink/40">Add a finish patina</p>
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {[
-                    { id: "matte", label: "Matte (as made)" },
-                    { id: "bright", label: "Brightened +4%" },
-                    { id: "antique", label: "Hand-antiqued +7%" },
-                  ].map((option) => (
+                <p className="eyebrow text-ink/70">Patina</p>
+                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {patinas.map((option) => (
                     <button
                       key={option.id}
                       type="button"
-                      onClick={() => setFinish(option.id)}
+                      onClick={() => setPatina(option)}
                       className={cn(
-                        "border px-3 py-2 text-[9px] tracking-[0.12em] uppercase transition-colors",
-                        finish === option.id
+                        "rounded-sm border px-2.5 py-2 text-left transition-colors",
+                        patina.id === option.id
                           ? "border-ink bg-ink text-ivory"
-                          : "border-ink/15 text-ink/55 hover:border-ink/40",
+                          : "border-ink/18 hover:border-ink/50",
                       )}
                     >
-                      {option.label}
+                      <span className="block text-[12px] font-medium">{option.name}</span>
+                      <span
+                        className={cn(
+                          "block text-[10.5px]",
+                          patina.id === option.id ? "text-ivory/70" : "text-ink/60",
+                        )}
+                      >
+                        {option.note}
+                      </span>
                     </button>
                   ))}
                 </div>
               </div>
-            </Field>
+            </Panel>
           )}
 
-          {step === 3 && (
-            <Field
+          {stepId === "glass" && (
+            <Panel
               eyebrow="04 — Glass"
               title="Choose how it reflects"
-              body="This is the decision owners notice longest. Warm and patinated, or bright and true."
+              body="This is the decision owners notice longest — warm and patinated, or bright and true."
             >
               <div className="grid gap-2.5">
                 {glasses.map((option) => (
@@ -449,23 +401,23 @@ export default function AtelierBuilder() {
                     type="button"
                     onClick={() => setGlass(option)}
                     className={cn(
-                      "flex items-center gap-4 border p-3.5 text-left transition-all duration-400",
+                      "flex items-center gap-4 rounded-sm border p-3 text-left transition-all duration-300",
                       glass.id === option.id
                         ? "border-ink bg-ink text-ivory"
-                        : "border-ink/12 hover:border-ink/35",
+                        : "border-ink/18 hover:border-ink/50",
                     )}
                   >
                     <span
-                      className="size-12 shrink-0 overflow-hidden border border-white/30"
+                      className="size-14 shrink-0 overflow-hidden rounded-sm border border-white/30"
                       style={{ background: option.wash, backgroundColor: "#b9b2a4" }}
                     />
                     <span className="flex-1">
                       <span className="flex items-baseline justify-between gap-2">
-                        <span className="text-[11.5px]">{option.name}</span>
+                        <span className="text-[13.5px] font-medium">{option.name}</span>
                         <span
                           className={cn(
-                            "text-[9px] tabular-nums",
-                            glass.id === option.id ? "text-gilt" : "text-ink/40",
+                            "text-[11px] tabular-nums",
+                            glass.id === option.id ? "text-gilt" : "text-ink/60",
                           )}
                         >
                           {option.price ? `+${formatPrice(option.price)}` : "Included"}
@@ -473,53 +425,154 @@ export default function AtelierBuilder() {
                       </span>
                       <span
                         className={cn(
-                          "mt-0.5 block text-[9.5px] leading-4",
-                          glass.id === option.id ? "text-ivory/50" : "text-ink/45",
+                          "mt-1 block text-[11.5px] leading-5",
+                          glass.id === option.id ? "text-ivory/75" : "text-ink/65",
                         )}
                       >
                         {option.description}
                       </span>
                     </span>
-                    {glass.id === option.id && (
-                      <Check className="size-4 shrink-0 text-gilt" />
-                    )}
+                    {glass.id === option.id && <Check className="size-4 shrink-0 text-gilt" />}
                   </button>
                 ))}
               </div>
-            </Field>
+
+              <div className="mt-5">
+                <p className="eyebrow text-ink/70">Edge</p>
+                <div className="mt-2.5 grid gap-2">
+                  {bevels.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => setBevel(option)}
+                      className={cn(
+                        "flex items-center justify-between gap-3 rounded-sm border px-3 py-2.5 text-left transition-colors",
+                        bevel.id === option.id
+                          ? "border-gold bg-gold/12"
+                          : "border-ink/15 hover:border-ink/40",
+                      )}
+                    >
+                      <span>
+                        <span className="block text-[12.5px] font-medium">{option.name}</span>
+                        <span className="block text-[11px] text-ink/65">{option.description}</span>
+                      </span>
+                      <span className="shrink-0 text-[11px] tabular-nums">
+                        {option.price ? `+${formatPrice(option.price)}` : "Incl."}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Panel>
           )}
 
-          {step === 4 && (
-            <Field
-              eyebrow="05 — Inscription"
+          {stepId === "detail" && (
+            <Panel
+              eyebrow="05 — Details"
+              title="Light, mount and presence"
+              body="How the piece meets the wall — and whether it glows after dark."
+            >
+              <div>
+                <p className="eyebrow text-ink/70">Mounting</p>
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  {mounts.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => setMount(option)}
+                      className={cn(
+                        "rounded-sm border p-3 text-left transition-colors",
+                        mount.id === option.id
+                          ? "border-ink bg-ink text-ivory"
+                          : "border-ink/18 hover:border-ink/50",
+                      )}
+                    >
+                      <span className="block text-[12.5px] font-medium">{option.name}</span>
+                      <span
+                        className={cn(
+                          "mt-0.5 block text-[11px] leading-4",
+                          mount.id === option.id ? "text-ivory/70" : "text-ink/65",
+                        )}
+                      >
+                        {option.description}
+                      </span>
+                      <span
+                        className={cn(
+                          "mt-1.5 block text-[11px] tabular-nums",
+                          mount.id === option.id ? "text-gilt" : "text-ink/60",
+                        )}
+                      >
+                        {option.price ? `+${formatPrice(option.price)}` : "Included"}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5">
+                <p className="eyebrow text-ink/70">Illumination</p>
+                <div className="mt-2.5 grid gap-2">
+                  {illuminations.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => setIllumination(option)}
+                      className={cn(
+                        "flex items-center justify-between gap-3 rounded-sm border px-3 py-2.5 text-left transition-colors",
+                        illumination.id === option.id
+                          ? "border-gold bg-gold/12"
+                          : "border-ink/15 hover:border-ink/40",
+                      )}
+                    >
+                      <span>
+                        <span className="block text-[12.5px] font-medium">{option.name}</span>
+                        <span className="block text-[11px] text-ink/65">{option.description}</span>
+                      </span>
+                      <span className="shrink-0 text-[11px] tabular-nums">
+                        {option.price ? `+${formatPrice(option.price)}` : "Incl."}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Panel>
+          )}
+
+          {stepId === "inscription" && (
+            <Panel
+              eyebrow="06 — Inscription"
               title="Make it yours"
-              body="Hand-engraved on a small brass plinth plate and set into the lower frame."
+              body="Hand-engraved on a plinth plate and set into the lower frame."
             >
               <button
                 type="button"
                 onClick={() => setEngravingOn((value) => !value)}
-                className="flex w-full items-center justify-between border border-ink/12 px-4 py-3.5"
+                className={cn(
+                  "flex w-full items-center justify-between rounded-sm border px-4 py-3.5 transition-colors",
+                  engravingOn ? "border-ink bg-ink text-ivory" : "border-ink/20",
+                )}
                 aria-pressed={engravingOn}
               >
                 <span className="flex items-center gap-3">
                   <span
                     className={cn(
-                      "grid size-4 place-items-center border",
-                      engravingOn ? "border-gold bg-gold text-ivory" : "border-ink/25",
+                      "grid size-5 place-items-center rounded border",
+                      engravingOn ? "border-gold bg-gold text-ink" : "border-ink/30",
                     )}
                   >
-                    {engravingOn && <Check className="size-2.5" />}
+                    {engravingOn && <Check className="size-3" />}
                   </span>
-                  <span className="text-[12px]">
+                  <span className="text-[13.5px] font-medium">
                     Add an engraved plinth plate
-                    <span className="ml-2 text-ink/40">+{formatPrice(engravingPrice)}</span>
                   </span>
                 </span>
-                <Hammer className="size-4 text-ink/40" />
+                <span className={cn("text-[12px] tabular-nums", engravingOn ? "text-gilt" : "text-ink/65")}>
+                  +{formatPrice(engravingPrice)}
+                </span>
               </button>
 
               {engravingOn && (
-                <div className="mt-3">
+                <div className="mt-4">
                   <input
                     value={engraving}
                     onChange={(event) => setEngraving(event.target.value.slice(0, 32))}
@@ -527,15 +580,58 @@ export default function AtelierBuilder() {
                     className="field"
                     aria-label="Engraving text"
                   />
-                  <p className="mt-1 flex justify-between text-[9px] text-ink/35">
-                    <span>Upper and lower case, 32 characters</span>
+                  <p className="mt-1 flex justify-between text-[10.5px] text-ink/55">
+                    <span>32 characters · upper and lower case</span>
                     <span>{engraving.length}/32</span>
                   </p>
+
+                  <p className="eyebrow mt-4 text-ink/70">Script</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {scripts.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => setScript(option)}
+                        className={cn(
+                          "rounded-sm border px-3 py-2 font-display text-[13px] transition-colors",
+                          option.className,
+                          script.id === option.id
+                            ? "border-ink bg-ink text-ivory"
+                            : "border-ink/18 hover:border-ink/50",
+                        )}
+                      >
+                        Ayena
+                      </button>
+                    ))}
+                  </div>
+
+                  <p className="eyebrow mt-4 text-ink/70">Plaque metal</p>
+                  <div className="mt-2 flex gap-2">
+                    {plaques.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => setPlaque(option)}
+                        className={cn(
+                          "flex items-center gap-2 rounded-sm border px-3 py-2 text-[11.5px] transition-colors",
+                          plaque.id === option.id
+                            ? "border-ink bg-ink text-ivory"
+                            : "border-ink/18 hover:border-ink/50",
+                        )}
+                      >
+                        <span
+                          className="size-3.5 rounded-full ring-1 ring-black/20"
+                          style={{ background: option.hex }}
+                        />
+                        {option.name}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
 
-              <div className="mt-5 border border-ink/10 bg-parchment/40 p-4">
-                <p className="eyebrow text-ink/40">What happens next</p>
+              <div className="mt-5 rounded-sm border border-ink/12 bg-parchment/50 p-4">
+                <p className="eyebrow text-ink/70">What happens next</p>
                 <ol className="mt-3 space-y-2.5">
                   {[
                     "You reserve the commission with a 25% deposit.",
@@ -543,8 +639,8 @@ export default function AtelierBuilder() {
                     "Elevation drawings arrive within five days.",
                     "Carving begins once you approve — unlimited revisions.",
                   ].map((line, index) => (
-                    <li key={line} className="flex gap-3 text-[11px] leading-5 text-ink/60">
-                      <span className="font-display text-[11px] text-gold">
+                    <li key={line} className="flex gap-3 text-[12px] leading-5 text-ink/75">
+                      <span className="font-display text-[12px] text-gold">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       {line}
@@ -552,101 +648,103 @@ export default function AtelierBuilder() {
                   ))}
                 </ol>
               </div>
-            </Field>
+            </Panel>
           )}
 
-          {step === 5 && (
-            <Field
-              eyebrow="06 — Review"
+          {stepId === "review" && (
+            <Panel
+              eyebrow="07 — Review"
               title="Your commission"
-              body="A summary of the drawing brief. Nothing is charged until you and the curator have spoken."
+              body="A summary of the brief. Nothing is charged until you and the curator have spoken."
             >
-              <dl className="divide-y divide-ink/8 border-y border-ink/10">
+              <dl className="divide-y divide-ink/10 border-y border-ink/15">
                 {[
                   ["Silhouette", silhouette.name],
-                  ["Dimensions", `${size.name} · H ${size.h} × W ${size.w} cm`],
+                  ["Dimensions", `${size.name} · H ${height} × W ${width} cm`],
                   ["Frame", frame.name],
-                  ["Patina", finish === "antique" ? "Hand-antiqued" : finish === "bright" ? "Brightened" : "Matte"],
+                  ["Patina", patina.name],
                   ["Glass", glass.name],
+                  ["Edge", bevel.name],
+                  ["Mount", mount.name],
+                  ["Illumination", illumination.name],
                   ["Inscription", engravingOn && engraving.trim() ? `“${engraving}”` : "None"],
                 ].map(([label, value]) => (
-                  <div key={label} className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="text-[9px] tracking-[0.16em] text-ink/40 uppercase">
-                      {label}
-                    </dt>
-                    <dd className="text-right text-[11.5px] text-ink/75">{value}</dd>
+                  <div key={label} className="flex items-baseline justify-between gap-4 py-2.5">
+                    <dt className="text-[11px] tracking-[0.14em] text-ink/65 uppercase">{label}</dt>
+                    <dd className="text-right text-[13px] text-ink">{value}</dd>
                   </div>
                 ))}
               </dl>
 
-              <div className="mt-5 grid grid-cols-2 gap-2.5">
-                {timeline.map((label, index) => (
-                  <div
-                    key={label}
-                    className="border border-ink/10 px-3 py-2.5 text-[9px] tracking-[0.1em] text-ink/50 uppercase"
-                  >
-                    <span className="block text-[8px] text-gold">
-                      Stage {index + 1}
-                    </span>
-                    {label}
-                  </div>
-                ))}
+              <div className="mt-5 flex items-center justify-between rounded-sm bg-ink px-4 py-3 text-ivory">
+                <span className="text-[12px] tracking-[0.14em] uppercase">Total</span>
+                <span className="font-display text-[24px] text-gilt tabular-nums">
+                  {formatPrice(quote)}
+                </span>
               </div>
 
-              <div className="mt-5 flex items-start gap-3 bg-ink p-4 text-ivory">
-                <Shield className="mt-0.5 size-4 shrink-0 text-gilt" />
-                <p className="text-[10.5px] leading-5 text-ivory/60">
-                  Ten-year structural guarantee · insured white-glove installation
-                  · complimentary scaled placement before a single cut is made.
+              <div className="mt-4 flex items-start gap-3 border border-ink/15 p-4">
+                <Shield className="mt-0.5 size-4 shrink-0 text-gold" />
+                <p className="text-[11.5px] leading-5 text-ink/70">
+                  Ten-year structural guarantee · insured white-glove installation ·
+                  complimentary scaled placement before a single cut is made.
                 </p>
               </div>
-            </Field>
+            </Panel>
           )}
         </div>
 
-        <div className="mt-7 flex items-center justify-between border-t border-ink/10 pt-5">
+        {/* Step controls */}
+        <div className="mt-6 flex items-center justify-between gap-3 border-t border-ink/15 pt-5">
           <button
             type="button"
-            onClick={() => setStep((value) => Math.max(0, value - 1))}
-            disabled={step === 0}
-            className="text-[10px] tracking-[0.16em] uppercase disabled:opacity-30"
+            onClick={() => go(-1)}
+            disabled={stepIndex === 0}
+            className="text-[12px] font-medium tracking-[0.14em] uppercase disabled:opacity-35"
           >
             ← Previous
           </button>
-          {step < stepLabels.length - 1 ? (
-            <button
-              type="button"
-              onClick={() => setStep((value) => Math.min(stepLabels.length - 1, value + 1))}
-              className="btn btn-outline group"
-            >
-              Continue
-              <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={addCommission}
-              className={cn("btn group", added && "pointer-events-none")}
-            >
-              {added ? (
-                <>
-                  <Check className="size-3.5" /> Reserved
-                </>
-              ) : (
-                <>
-                  Reserve with {formatPrice(deposit)} deposit
-                  <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" />
-                </>
-              )}
-            </button>
-          )}
+
+          <div className="flex items-center gap-2">
+            <span className="mr-1 text-[11px] text-ink/60 tabular-nums">
+              {stepIndex + 1}/{STEPS.length}
+            </span>
+            {stepIndex < STEPS.length - 1 ? (
+              <button type="button" onClick={() => go(1)} className="btn btn-outline group">
+                Continue
+                <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" />
+              </button>
+            ) : (
+              <button type="button" onClick={addCommission} className="btn btn-gold group">
+                {added ? "Reserved" : `Reserve · ${formatPrice(deposit)}`}
+                <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes stepIn {
+          from { opacity: 0; transform: translate3d(0, 14px, 0); }
+          to { opacity: 1; transform: none; }
+        }
+        @keyframes quotePop {
+          0% { opacity: 0.4; transform: translateY(4px) scale(0.98); }
+          100% { opacity: 1; transform: none; }
+        }
+      `}</style>
     </div>
   );
 }
 
-function Field({
+function matchLeadTime(mount: { id: string }, light: { id: string }) {
+  if (mount.id === "floor") return "14–16 weeks";
+  if (light.id !== "none") return "12–14 weeks";
+  return "10–12 weeks";
+}
+
+function Panel({
   eyebrow,
   title,
   body,
@@ -660,11 +758,98 @@ function Field({
   return (
     <div>
       <p className="eyebrow text-gold">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-tight">
+      <h2 className="mt-2.5 font-display text-[clamp(1.75rem,3.2vw,2.35rem)] leading-tight">
         {title}
       </h2>
-      <p className="mt-2 max-w-[520px] text-[12px] leading-[1.85] text-ink/55">{body}</p>
+      <p className="mt-2 max-w-[520px] text-[13px] leading-[1.8] text-ink/70">{body}</p>
       <div className="mt-5">{children}</div>
     </div>
+  );
+}
+
+function OptionCard({
+  active,
+  onClick,
+  title,
+  description,
+  price,
+  glyph,
+}: {
+  active: boolean;
+  onClick: () => void;
+  title: string;
+  description: string;
+  price: number;
+  glyph: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        "group flex items-start gap-3.5 rounded-sm border p-3.5 text-left transition-all duration-300",
+        active ? "border-ink bg-ink text-ivory" : "border-ink/18 hover:border-ink/50",
+      )}
+    >
+      <span
+        className={cn(
+          "mt-0.5 shrink-0 transition-colors",
+          active ? "text-gilt" : "text-ink/55 group-hover:text-gold",
+        )}
+      >
+        {glyph}
+      </span>
+      <span className="flex-1">
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="text-[13.5px] font-medium">{title}</span>
+          <span className={cn("text-[11px] tabular-nums", active ? "text-gilt" : "text-ink/60")}>
+            {price ? `+${formatPrice(price)}` : "Incl."}
+          </span>
+        </span>
+        <span
+          className={cn(
+            "mt-1 block text-[11.5px] leading-5",
+            active ? "text-ivory/75" : "text-ink/65",
+          )}
+        >
+          {description}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function Slider({
+  label,
+  value,
+  min,
+  max,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <label className="block">
+      <span className="flex items-baseline justify-between">
+        <span className="text-[11px] font-medium tracking-[0.16em] text-ink/75 uppercase">
+          {label}
+        </span>
+        <span className="font-display text-[18px] tabular-nums">{value} cm</span>
+      </span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        value={value}
+        onChange={(event) => onChange(Number(event.target.value))}
+        className="atelier-range mt-2 w-full"
+        aria-label={`${label} in centimetres`}
+      />
+    </label>
   );
 }

@@ -6,7 +6,7 @@ import { Check, Sparkle } from "@/components/Icons";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-const amounts = [250, 500, 1000, 2500, 5000];
+const amounts = [25000, 50000, 100000, 250000, 500000];
 
 export default function GiftPage() {
   const [amount, setAmount] = useState(500);
@@ -17,7 +17,7 @@ export default function GiftPage() {
   const [done, setDone] = useState(false);
 
   const value = custom
-    ? Math.min(25000, Math.max(100, Number(custom) || 0))
+    ? Math.min(2500000, Math.max(10000, Number(custom) || 0))
     : amount;
 
   return (
@@ -64,7 +64,7 @@ export default function GiftPage() {
                 value={custom}
                 onChange={(event) => setCustom(event.target.value.replace(/[^\d]/g, "").slice(0, 5))}
                 className="field"
-                placeholder="£ 100 – 25,000"
+                placeholder="₹ 10,000 – 25,00,000"
                 inputMode="numeric"
                 aria-label="Custom gift card amount"
               />

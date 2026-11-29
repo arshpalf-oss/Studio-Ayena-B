@@ -7,6 +7,7 @@ const words = [
   "Mayfair atelier",
   "Ten-year structure guarantee",
   "Antiqued mercury glass",
+  "All prices in ₹ INR",
 ];
 
 export default function Ticker() {
@@ -18,7 +19,7 @@ export default function Ticker() {
           {row.map((word, index) => (
             <span
               key={`${word}-${index}`}
-              className="flex shrink-0 items-center gap-8 pr-8 text-[9.5px] tracking-[0.26em] whitespace-nowrap text-ink/50 uppercase"
+              className="flex shrink-0 items-center gap-8 pr-8 text-[12px] font-medium tracking-[0.2em] whitespace-nowrap text-ink/70 uppercase"
             >
               {word}
               <span className="size-[3px] rotate-45 bg-gold/60" />

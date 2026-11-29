@@ -64,7 +64,7 @@ export default function Testimonials() {
               <Star key={index} className="size-3.5" />
             ))}
           </div>
-          <p className="mt-3 text-[10px] tracking-[0.24em] text-ink/45 uppercase">
+          <p className="mt-3 text-[11.5px] font-medium tracking-[0.2em] text-ink/70 uppercase">
             4.9 average · 486 private clients · 38 countries
           </p>
         </Reveal>
@@ -80,7 +80,7 @@ export default function Testimonials() {
                   : "pointer-events-none translate-y-4 opacity-0"
               }`}
             >
-              <blockquote className="font-display text-[clamp(1.4rem,3vw,2.15rem)] leading-[1.42] text-balance text-ink/85">
+              <blockquote className="font-display text-[clamp(1.55rem,3.2vw,2.3rem)] leading-[1.4] text-balance text-ink">
                 <span className="mr-1 text-gold">“</span>
                 {voice.quote}
                 <span className="ml-1 text-gold">”</span>
@@ -90,10 +90,10 @@ export default function Testimonials() {
                   {initials(voice.author)}
                 </span>
                 <span className="text-left">
-                  <span className="block text-[11px] tracking-[0.08em]">
+                  <span className="block text-[12.5px] font-medium tracking-[0.04em]">
                     {voice.author}
                   </span>
-                  <span className="block text-[9px] tracking-[0.18em] text-ink/40 uppercase">
+                  <span className="block text-[11px] tracking-[0.14em] text-ink/65 uppercase">
                     {voice.detail} · {voice.piece}
                   </span>
                 </span>

@@ -72,7 +72,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     offers: {
       "@type": "Offer",
       price: product.price,
-      priceCurrency: "GBP",
+      priceCurrency: "INR",
       availability: product.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/PreOrder",
@@ -130,7 +130,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                   {
                     Icon: Truck,
                     title: "White-glove delivery",
-                    body: "Two-person install, levelling and packaging removed. Complimentary above £2,500.",
+                    body: "Two-person install, levelling and packaging removed. Complimentary above ₹2,50,000.",
                   },
                   {
                     Icon: Ruler,

@@ -124,7 +124,7 @@ export default function SearchOverlay({
                 key={term}
                 type="button"
                 onClick={() => setQuery(term)}
-                className="rounded-full border border-ink/12 px-3 py-1.5 text-[10px] tracking-[0.12em] text-ink/60 uppercase transition-colors hover:border-gold hover:text-gold"
+                className="rounded-full border border-ink/25 px-3.5 py-2 text-[11.5px] font-medium tracking-[0.1em] text-ink/80 uppercase transition-colors hover:border-gold hover:text-gold"
                 tabIndex={open ? 0 : -1}
               >
                 {term}

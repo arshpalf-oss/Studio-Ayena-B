@@ -39,7 +39,7 @@ export default function JournalTeaser() {
                     style={{ objectPosition: post.focus ?? "50% 50%" }}
                   />
                 </div>
-                <p className="mt-4 flex items-center gap-2 text-[9px] tracking-[0.18em] text-ink/40 uppercase">
+                <p className="mt-4 flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-ink/65 uppercase">
                   <span className="text-gold">{post.category}</span>
                   <span className="size-[3px] rounded-full bg-ink/20" />
                   {post.readingTime}
@@ -47,7 +47,7 @@ export default function JournalTeaser() {
                 <h3 className="mt-2 font-display text-[22px] leading-[1.2] transition-colors duration-500 group-hover:text-gold">
                   {post.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-[12px] leading-6 text-ink/55">
+                <p className="mt-2 line-clamp-2 text-[14px] leading-[1.75] text-ink/75">
                   {post.excerpt}
                 </p>
               </Link>

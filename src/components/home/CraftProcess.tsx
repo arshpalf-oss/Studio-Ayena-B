@@ -38,7 +38,7 @@ export default function CraftProcess() {
                 Four hands, eleven weeks,
                 <span className="italic"> one mirror.</span>
               </h2>
-              <p className="mt-5 max-w-[420px] text-[13px] leading-[1.9] text-ink/60">
+              <p className="mt-5 max-w-[420px] text-[15px] leading-[1.9] text-ink/80">
                 A commission passes through the same four stages as a piece
                 recovered from a château — because the standard should not
                 depend on the century.
@@ -91,7 +91,7 @@ export default function CraftProcess() {
                       <h3 className="font-display text-[22px] leading-tight">
                         {step.title}
                       </h3>
-                      <p className="mt-1.5 max-w-[420px] text-[12.5px] leading-6 text-ink/55">
+                      <p className="mt-1.5 max-w-[420px] text-[14px] leading-[1.8] text-ink/75">
                         {step.body}
                       </p>
                     </div>

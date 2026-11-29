@@ -44,7 +44,7 @@ export function Spotlight() {
                 The sunburst, reimagined
                 <span className="italic text-gilt"> for a candlelit room.</span>
               </h2>
-              <p className="mt-6 text-[13px] leading-[1.9] text-ivory/65">
+              <p className="mt-6 text-[15px] leading-[1.9] text-ivory/85">
                 {spotlights[0].copy}
               </p>
 
@@ -56,10 +56,10 @@ export function Spotlight() {
                   ["Edition", "3 remaining"],
                 ].map(([label, value]) => (
                   <div key={label}>
-                    <dt className="text-[8.5px] tracking-[0.2em] text-ivory/35 uppercase">
+                    <dt className="text-[10.5px] tracking-[0.18em] text-ivory/65 uppercase">
                       {label}
                     </dt>
-                    <dd className="mt-1 text-ivory/80">{value}</dd>
+                    <dd className="mt-1 text-[13px] text-ivory">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -86,7 +86,7 @@ export function ServiceStrip() {
     {
       Icon: Truck,
       title: "White-glove delivery",
-      body: "Two-person install, levelling and packaging removal. Complimentary above £2,500.",
+      body: "Two-person install, levelling and packaging removal. Complimentary above ₹2,50,000.",
     },
     {
       Icon: Ruler,
@@ -112,8 +112,8 @@ export function ServiceStrip() {
           <Reveal key={title} delay={index * 60} className="flex gap-4">
             <Icon className="mt-0.5 size-5 shrink-0 text-gold" />
             <div>
-              <h3 className="text-[11px] tracking-[0.16em] uppercase">{title}</h3>
-              <p className="mt-2 text-[11.5px] leading-5 text-ink/55">{body}</p>
+              <h3 className="text-[12.5px] font-medium tracking-[0.12em] uppercase">{title}</h3>
+              <p className="mt-2 text-[13px] leading-6 text-ink/75">{body}</p>
             </div>
           </Reveal>
         ))}

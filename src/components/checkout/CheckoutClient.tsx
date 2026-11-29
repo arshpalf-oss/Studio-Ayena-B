@@ -61,17 +61,17 @@ const shippingOptions = [
     id: "white-glove" as const,
     label: "White-glove delivery & install",
     detail: "Two-person install, levelling, packaging removed",
-    price: 95,
+    price: 9500,
   },
   {
     id: "standard" as const,
     label: "Insured courier",
     detail: "Curbside, crated, 3–5 working days",
-    price: 45,
+    price: 4500,
   },
 ];
 
-const INSTALL_PRICE = 180;
+const INSTALL_PRICE = 18000;
 
 export default function CheckoutClient() {
   const { lines, subtotal, clearCart, giftNote, setGiftNote, hydrated } = useCart();
@@ -83,14 +83,14 @@ export default function CheckoutClient() {
 
   const shippingCost = useMemo(() => {
     if (form.shipping === "studio") return 0;
-    if (subtotal >= 2500 && form.shipping === "white-glove") return 0;
+    if (subtotal >= 250000 && form.shipping === "white-glove") return 0;
     return shippingOptions.find((option) => option.id === form.shipping)?.price ?? 0;
   }, [form.shipping, subtotal]);
 
   const installCost = form.install ? INSTALL_PRICE : 0;
-  const deliveryIncluded = subtotal >= 2500;
-  // Prices are VAT-inclusive, so the tax line is a breakdown, not an addition.
-  const taxes = useMemo(() => Math.round(subtotal - subtotal / 1.2), [subtotal]);
+  const deliveryIncluded = subtotal >= 250000;
+  // Prices are GST-inclusive, so the tax line is a breakdown, not an addition.
+  const taxes = useMemo(() => Math.round(subtotal - subtotal / 1.18), [subtotal]);
   const total = subtotal + shippingCost + installCost;
 
   // Snapshot the order before the cart is emptied, for the confirmation screen.
@@ -208,8 +208,8 @@ export default function CheckoutClient() {
               ["Total paid", formatPrice(placed?.total ?? 0)],
             ].map(([label, value]) => (
               <div key={label} className="bg-ivory px-4 py-4">
-                <p className="text-[8px] tracking-[0.18em] text-ink/40 uppercase">{label}</p>
-                <p className="mt-1 text-[12px]">{value}</p>
+                <p className="text-[10.5px] tracking-[0.16em] text-ink/65 uppercase">{label}</p>
+                <p className="mt-1 text-[13.5px]">{value}</p>
               </div>
             ))}
           </div>
@@ -677,7 +677,7 @@ export default function CheckoutClient() {
                   {form.install && (
                     <Row label="Installation" value={formatPrice(installCost)} />
                   )}
-                  <Row label="VAT included (20%)" value={formatPrice(taxes)} />
+                  <Row label="GST included (18%)" value={formatPrice(taxes)} />
                   <div className="flex items-baseline justify-between border-t border-ink/10 pt-2.5">
                     <span className="font-display text-[17px]">Total</span>
                     <span className="text-[15px] tabular-nums">{formatPrice(total)}</span>

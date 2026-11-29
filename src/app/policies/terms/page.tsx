@@ -28,8 +28,8 @@ export default function TermsPage() {
         {
           heading: "Pricing",
           body: [
-            "Prices are shown in pounds sterling and include VAT at 20% where applicable. Duties and taxes are prepaid by Studio Ayena for the EU, US, UAE, Switzerland and Singapore.",
-            "Where a piece is supplied outside the UK, the VAT treatment is shown at checkout before payment.",
+            "Prices are shown in Indian rupees (₹) and include GST at 18% where applicable. Cross-border duties and import taxes are prepaid by Studio Ayena for the EU, US, UAE, Singapore and the UK.",
+            "Where a piece is supplied outside India, the GST and duty treatment is shown at checkout before payment.",
           ],
         },
         {

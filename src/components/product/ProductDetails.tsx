@@ -37,7 +37,7 @@ export default function ProductDetails({ product }: { product: Product }) {
         <div className="grid gap-10 py-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
           <div role="tabpanel">
             {tab === "The piece" && (
-              <div className="max-w-[640px] space-y-5 text-[13.5px] leading-[1.95] text-ink/65">
+              <div className="max-w-[640px] space-y-5 text-[15px] leading-[1.95] text-ink/80">
                 {product.description.map((paragraph) => (
                   <p key={paragraph.slice(0, 24)}>{paragraph}</p>
                 ))}
@@ -51,7 +51,7 @@ export default function ProductDetails({ product }: { product: Product }) {
 
             {tab === "Provenance" && (
               <div className="max-w-[640px]">
-                <p className="text-[13.5px] leading-[1.95] text-ink/65">{product.story}</p>
+                <p className="text-[15px] leading-[1.95] text-ink/80">{product.story}</p>
                 <div className="mt-7 border border-ink/10">
                   <div className="flex items-center justify-between border-b border-ink/10 px-5 py-3">
                     <p className="text-[9px] tracking-[0.2em] text-ink/45 uppercase">
@@ -69,7 +69,7 @@ export default function ProductDetails({ product }: { product: Product }) {
                       "Conservation history and materials used",
                       "Fixing plan specific to your wall construction",
                     ].map((item) => (
-                      <li key={item} className="flex gap-3 px-5 py-3 text-[12px] text-ink/60">
+                      <li key={item} className="flex gap-3 px-5 py-3 text-[13px] text-ink/75">
                         <span className="mt-1.5 size-1 shrink-0 rotate-45 bg-gold" />
                         {item}
                       </li>
@@ -86,10 +86,10 @@ export default function ProductDetails({ product }: { product: Product }) {
                     key={detail.label}
                     className="flex items-baseline justify-between gap-4 border-b border-ink/8 py-3"
                   >
-                    <dt className="text-[9.5px] tracking-[0.16em] text-ink/40 uppercase">
+                    <dt className="text-[11px] tracking-[0.14em] text-ink/65 uppercase">
                       {detail.label}
                     </dt>
-                    <dd className="text-right text-[12px] text-ink/75">{detail.value}</dd>
+                    <dd className="text-right text-[13px] text-ink/85">{detail.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -133,7 +133,7 @@ export default function ProductDetails({ product }: { product: Product }) {
                   ["Lead time", product.leadTime],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-start justify-between gap-4">
-                    <dt className="text-[8.5px] tracking-[0.16em] text-ink/40 uppercase">
+                    <dt className="text-[11px] tracking-[0.14em] text-ink/65 uppercase">
                       {label}
                     </dt>
                     <dd className="max-w-[58%] text-right text-[11.5px] leading-5 text-ink/70">
@@ -196,7 +196,7 @@ function Faq({ question, answer }: { question: string; answer: string }) {
         )}
       >
         <div className="min-h-0">
-          <p className="pt-2 text-[11px] leading-[1.8] text-ink/55">{answer}</p>
+          <p className="pt-2 text-[13px] leading-[1.8] text-ink/75">{answer}</p>
         </div>
       </div>
     </div>

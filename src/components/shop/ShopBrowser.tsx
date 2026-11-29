@@ -40,10 +40,10 @@ const materialGroups = [
 ];
 
 const priceBands = [
-  { id: "under-3", label: "Under £3,000", min: 0, max: 2999 },
-  { id: "3-6", label: "£3,000 – £6,999", min: 3000, max: 6999 },
-  { id: "7-12", label: "£7,000 – £12,999", min: 7000, max: 12999 },
-  { id: "12-plus", label: "£13,000 +", min: 13000, max: Infinity },
+  { id: "under-3", label: "Under ₹3,00,000", min: 0, max: 299999 },
+  { id: "3-6", label: "₹3,00,000 – ₹6,99,999", min: 300000, max: 699999 },
+  { id: "7-12", label: "₹7,00,000 – ₹12,99,999", min: 700000, max: 1299999 },
+  { id: "12-plus", label: "₹13,00,000 +", min: 1300000, max: Infinity },
 ];
 
 type Filters = {
@@ -228,12 +228,12 @@ export default function ShopBrowser({
                   }))
                 }
                 className={cn(
-                  "flex w-full items-baseline justify-between py-1.5 text-left text-[11.5px] transition-colors",
+                  "flex w-full items-baseline justify-between py-2 text-left text-[13px] transition-colors",
                   isActive ? "text-gold" : "text-ink/60 hover:text-ink",
                 )}
               >
                 <span>{collection.name}</span>
-                <span className="text-[9px] text-ink/30 tabular-nums">{total}</span>
+                <span className="text-[11px] text-ink/55 tabular-nums">{total}</span>
               </button>
             );
           })}
@@ -262,7 +262,7 @@ export default function ShopBrowser({
                   }))
                 }
                 className={cn(
-                  "border px-3 py-1.5 text-[9px] tracking-[0.14em] uppercase transition-colors",
+                  "border px-3 py-2 text-[11px] font-medium tracking-[0.12em] uppercase transition-colors",
                   (category === "All" && filters.categories.length === 0) || isActive
                     ? "border-ink bg-ink text-ivory"
                     : "border-ink/15 text-ink/55 hover:border-ink/40 hover:text-ink",
@@ -291,7 +291,7 @@ export default function ShopBrowser({
                   }))
                 }
                 className={cn(
-                  "flex items-center gap-2 py-1 text-left text-[11.5px] transition-colors",
+                  "flex items-center gap-2 py-1.5 text-left text-[13px] transition-colors",
                   isActive ? "text-gold" : "text-ink/60 hover:text-ink",
                 )}
               >
@@ -329,7 +329,7 @@ export default function ShopBrowser({
                   }))
                 }
                 className={cn(
-                  "flex items-center gap-2 py-1 text-left text-[11.5px] transition-colors",
+                  "flex items-center gap-2 py-1.5 text-left text-[13px] transition-colors",
                   isActive ? "text-gold" : "text-ink/60 hover:text-ink",
                 )}
               >
@@ -367,12 +367,12 @@ export default function ShopBrowser({
                   }))
                 }
                 className={cn(
-                  "flex w-full items-baseline justify-between py-1 text-left text-[11.5px] transition-colors",
+                  "flex w-full items-baseline justify-between py-1.5 text-left text-[13px] transition-colors",
                   isActive ? "text-gold" : "text-ink/60 hover:text-ink",
                 )}
               >
                 {band.label}
-                <span className="text-[9px] text-ink/30 tabular-nums">
+                <span className="text-[11px] text-ink/55 tabular-nums">
                   {products.filter((p) => p.price >= band.min && p.price <= band.max).length}
                 </span>
               </button>
@@ -387,7 +387,7 @@ export default function ShopBrowser({
           onClick={() =>
             setFilters((current) => ({ ...current, available: !current.available }))
           }
-          className="flex w-full items-center justify-between py-1 text-[11.5px] text-ink/60 transition-colors hover:text-ink"
+          className="flex w-full items-center justify-between py-1.5 text-[13px] text-ink/80 transition-colors hover:text-ink"
         >
           Ready to hang
           <span
@@ -424,9 +424,9 @@ export default function ShopBrowser({
         <aside className="hidden lg:block">
           <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-8 pr-2">
             <div className="mb-6 flex items-baseline justify-between">
-              <p className="eyebrow text-ink/40">Refine</p>
+              <p className="eyebrow text-ink/70">Refine</p>
               {count > 0 && (
-                <span className="text-[9px] tracking-[0.1em] text-gold uppercase">
+                <span className="text-[10.5px] font-medium tracking-[0.08em] text-gold uppercase">
                   {count} active
                 </span>
               )}
@@ -437,7 +437,7 @@ export default function ShopBrowser({
 
         <div>
           <div className="sticky top-[76px] z-20 -mx-5 mb-6 flex items-center justify-between gap-3 border-b border-ink/10 bg-ivory/92 px-5 py-3.5 backdrop-blur-md md:-mx-10 md:px-10 lg:static lg:mx-0 lg:mb-8 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
-            <p className="text-[10px] tracking-[0.16em] text-ink/50 uppercase">
+            <p className="text-[12px] font-medium tracking-[0.12em] text-ink/75 uppercase">
               <span className="text-ink">{results.length}</span> of {products.length} pieces
             </p>
 
@@ -445,7 +445,7 @@ export default function ShopBrowser({
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="flex items-center gap-2 border border-ink/15 px-3 py-2 text-[9px] tracking-[0.14em] uppercase transition-colors hover:border-ink/40 lg:hidden"
+                className="flex items-center gap-2 border border-ink/25 px-3.5 py-2.5 text-[11px] font-medium tracking-[0.1em] uppercase transition-colors hover:border-ink lg:hidden"
               >
                 <Filter className="size-3.5" />
                 Filters{count > 0 ? ` (${count})` : ""}
@@ -455,7 +455,7 @@ export default function ShopBrowser({
                 <button
                   type="button"
                   onClick={() => setSortOpen((open) => !open)}
-                  className="flex items-center gap-2 border border-ink/15 px-3 py-2 text-[9px] tracking-[0.14em] uppercase transition-colors hover:border-ink/40"
+                  className="flex items-center gap-2 border border-ink/25 px-3.5 py-2.5 text-[11px] font-medium tracking-[0.1em] uppercase transition-colors hover:border-ink"
                   aria-haspopup="listbox"
                   aria-expanded={sortOpen}
                 >
@@ -490,7 +490,7 @@ export default function ShopBrowser({
                               setSortOpen(false);
                             }}
                             className={cn(
-                              "flex w-full items-center justify-between px-4 py-2.5 text-left text-[11px] transition-colors hover:bg-parchment",
+                              "flex w-full items-center justify-between px-4 py-3 text-left text-[12.5px] transition-colors hover:bg-parchment",
                               sort === option.id ? "text-gold" : "text-ink/65",
                             )}
                           >
@@ -558,7 +558,7 @@ export default function ShopBrowser({
               <button
                 type="button"
                 onClick={() => setFilters(emptyFilters)}
-                className="ml-1 text-[9px] tracking-[0.14em] text-ink/40 uppercase underline underline-offset-4 hover:text-ink"
+                className="ml-1 text-[11px] tracking-[0.12em] text-ink/65 uppercase underline underline-offset-4 hover:text-ink"
               >
                 Clear
               </button>
@@ -667,7 +667,7 @@ function FilterGroup({
         className="flex w-full items-center justify-between pb-3"
         aria-expanded={open}
       >
-        <span className="text-[9px] tracking-[0.2em] text-ink/45 uppercase">{title}</span>
+        <span className="text-[11px] font-medium tracking-[0.16em] text-ink/70 uppercase">{title}</span>
         <Plus
           className={cn(
             "size-3 text-ink/35 transition-transform duration-400",
@@ -689,7 +689,7 @@ function FilterGroup({
 
 function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="flex items-center gap-1.5 border border-ink/15 bg-parchment/60 px-2.5 py-1 text-[9px] tracking-[0.12em] uppercase">
+    <span className="flex items-center gap-1.5 border border-ink/25 bg-parchment/70 px-2.5 py-1.5 text-[10.5px] font-medium tracking-[0.1em] uppercase">
       {label}
       <button
         type="button"

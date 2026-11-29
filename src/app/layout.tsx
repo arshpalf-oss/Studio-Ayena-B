@@ -12,6 +12,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
+import BackToTop from "@/components/BackToTop";
 import { CartProvider } from "@/lib/cart";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://studioayena.com";
@@ -70,7 +71,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB">
+    <html lang="en-IN">
       <body className="antialiased">
         <a
           href="#main"
@@ -85,6 +86,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <CartDrawer />
+          <BackToTop />
         </CartProvider>
       </body>
     </html>

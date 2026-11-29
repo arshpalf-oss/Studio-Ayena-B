@@ -18,8 +18,19 @@ const GIFT_KEY = "ayena.giftnote.v2";
 
 type AddOptions = { open?: boolean; qty?: number };
 
+export type CartToast = {
+  id: number;
+  kind: "add" | "remove" | "qty" | "clear" | "undo";
+  title: string;
+  detail?: string;
+};
+
 type CartContextValue = {
   lines: CartLine[];
+  toasts: CartToast[];
+  dismissToast: (id: number) => void;
+  undo: () => void;
+  recentlyRemoved: { line: CartLine; index: number } | null;
   isOpen: boolean;
   hydrated: boolean;
   count: number;
@@ -57,7 +68,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [lastAdded, setLastAdded] = useState<string | null>(null);
   const [giftNote, setGiftNoteState] = useState("");
+  const [toasts, setToasts] = useState<CartToast[]>([]);
+  const [recentlyRemoved, setRecentlyRemoved] = useState<{ line: CartLine; index: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const toastId = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -127,6 +141,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
 
+  const pushToast = useCallback((toast: Omit<CartToast, "id">) => {
+    const id = ++toastId.current;
+    setToasts((current) => [...current.slice(-2), { ...toast, id }]);
+    setTimeout(() => {
+      setToasts((current) => current.filter((entry) => entry.id !== id));
+    }, 4200);
+  }, []);
+
+  const dismissToast = useCallback((id: number) => {
+    setToasts((current) => current.filter((entry) => entry.id !== id));
+  }, []);
+
   const openCart = useCallback(() => setOpen(true), []);
   const closeCart = useCallback(() => setOpen(false), []);
 
@@ -145,13 +171,40 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [...current, { ...line, key, quantity }];
     });
     setLastAdded(key);
+    setRecentlyRemoved(null);
+    pushToast({
+      kind: "add",
+      title: line.name,
+      detail: quantity > 1 ? `${quantity} added to your selection` : "Added to your selection",
+    });
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setLastAdded(null), 1800);
+    timer.current = setTimeout(() => setLastAdded(null), 2600);
     if (options?.open !== false) setOpen(true);
-  }, []);
+  }, [pushToast]);
 
   const removeLine = useCallback((key: string) => {
-    setLines((current) => current.filter((line) => line.key !== key));
+    setLines((current) => {
+      const index = current.findIndex((line) => line.key === key);
+      if (index === -1) return current;
+      const [removed] = current.slice(index, index + 1);
+      setRecentlyRemoved({ line: removed, index });
+      pushToast({ kind: "remove", title: removed.name, detail: "Removed — undo below" });
+      return current.filter((line) => line.key !== key);
+    });
+  }, [pushToast]);
+
+  const undo = useCallback(() => {
+    setRecentlyRemoved((entry) => {
+      if (!entry) return null;
+      setLines((current) => {
+        if (current.some((line) => line.key === entry.line.key)) return current;
+        const next = [...current];
+        next.splice(Math.min(entry.index, next.length), 0, entry.line);
+        return next;
+      });
+      return null;
+    });
+    setToasts((current) => current.filter((toast) => toast.kind !== "remove"));
   }, []);
 
   const setQuantity = useCallback((key: string, quantity: number) => {
@@ -166,7 +219,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  const clearCart = useCallback(() => setLines([]), []);
+  const clearCart = useCallback(() => {
+    setLines([]);
+    setRecentlyRemoved(null);
+    setToasts([]);
+  }, []);
   const setGiftNote = useCallback((value: string) => {
     setGiftNoteState(value.slice(0, 240));
   }, []);
@@ -184,6 +241,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartContextValue>(
     () => ({
       lines,
+      toasts,
+      dismissToast,
+      undo,
+      recentlyRemoved,
       isOpen,
       hydrated,
       count,
@@ -202,6 +263,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }),
     [
       lines,
+      toasts,
+      dismissToast,
+      undo,
+      recentlyRemoved,
       isOpen,
       hydrated,
       count,

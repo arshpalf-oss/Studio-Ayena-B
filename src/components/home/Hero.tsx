@@ -76,8 +76,8 @@ export default function Hero() {
           className="object-cover"
           style={{ objectPosition: "58% 48%" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-ink/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 via-45% to-ink/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/60" />
       </div>
 
       <div ref={glowRef} className="cursor-glow -z-10 hidden lg:block" aria-hidden />
@@ -92,7 +92,7 @@ export default function Hero() {
             </p>
           </div>
 
-          <h1 className="mt-5 font-display text-[clamp(3rem,7.8vw,6.8rem)] leading-[0.9] tracking-[-0.025em] text-shadow-soft opacity-0 [animation:fadeUp_1.3s_cubic-bezier(0.22,1,0.36,1)_0.32s_forwards]">
+          <h1 className="on-image-title mt-5 font-display text-[clamp(3rem,7.8vw,6.8rem)] leading-[0.9] tracking-[-0.025em] opacity-0 [animation:fadeUp_1.3s_cubic-bezier(0.22,1,0.36,1)_0.32s_forwards]">
             A room is not finished
             <br />
             until it can
@@ -113,7 +113,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-[470px] text-[15px] leading-[1.85] text-ivory/85 opacity-0 [animation:fadeUp_1.3s_cubic-bezier(0.22,1,0.36,1)_0.5s_forwards]">
+          <p className="on-image-body mt-6 max-w-[470px] text-[15px] leading-[1.85] opacity-0 [animation:fadeUp_1.3s_cubic-bezier(0.22,1,0.36,1)_0.5s_forwards]">
             Authenticated period mirrors, sculptural contemporary forms and wholly
             bespoke commissions — carved, gilded and silvered by hand in London,
             Paris and Jaipur. Priced in ₹ INR.
@@ -167,7 +167,7 @@ export default function Hero() {
               <span className="block text-[10px] tracking-[0.2em] text-gilt uppercase">
                 In the vault now
               </span>
-              <span className="mt-0.5 block font-display text-[17px] leading-tight">
+              <span className="on-image-title mt-0.5 block font-display text-[17px] leading-tight">
                 {hero.name}
               </span>
               <span className="block text-[11.5px] text-ivory/75 tabular-nums">
